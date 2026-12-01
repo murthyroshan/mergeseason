@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="robots" content="noindex">
+<title>How this is measured · MergeSeason</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap prose">
+  <p class="mock"><strong>Preview, not published.</strong> Collection is still running and the hand checks have not been done. Figures will change.</p>
+
+  <header>
+    <h1>How this is measured</h1>
+    <p class="lede">Every rule behind the figures, in the order the data passes through them. If a rule is wrong, the figure is wrong, so they are all here to be checked.</p>
+  </header>
+
+  <nav aria-label="Pages">
+    <a href="index.html">Organisations</a>
+    <a href="findings.html">Findings</a>
+    <a href="method.html" aria-current="page">How this is measured</a>
+    <a href="maintainers.html">For maintainers</a>
+  </nav>
+
+  <main>
+    <section aria-labelledby="m-q">
+      <h2 id="m-q">The question</h2>
+      <p>When a person opens their first pull request in a Google Summer of Code organisation's repository, what happens to it in the next 30 days? And is the answer different for pull requests opened during the application period?</p>
+      <p>MergeSeason counts. It does not explain. Where a figure is lower in the application period, the page says "merged less often" and never "because".</p>
+    </section>
+
+    <section aria-labelledby="m-data">
+      <h2 id="m-data">What was collected</h2>
+      <ul class="facts" id="facts"><li>Loading the counts.</li></ul>
+    </section>
+
+    <section aria-labelledby="m-which">
+      <h2 id="m-which">Which pull requests are studied</h2>
+      <ul>
+        <li>Pull requests opened in the <strong>last 24 months</strong> in one repository for each organisation.</li>
+        <li>Only pull requests that are <strong>at least 30 days old</strong>.</li>
+        <li>Every outcome is judged <strong>as it stood 30 days after the pull request was opened</strong>. One merged on day 45 counts as open at day 30. This gives old and new pull requests the same chance.</li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="m-first">
+      <h2 id="m-first">What a first pull request is</h2>
+      <p>The earliest pull request a person ever opened in that repository, found by reading the repository's whole pull request history.</p>
+      <ul>
+        <li>GitHub's own "first-time contributor" label is not used. It shows today's status, so it disappears once a pull request is merged.</li>
+        <li><strong>A first pull request is not always a newcomer.</strong> It includes staff joining a project and people who contributed before by other routes.</li>
+        <li><strong>Very large repositories.</strong> History is read back to the first pull request where a repository has up to 60,000 of them. Above that, the newest 60,000 are read and the row says "partial history": someone who last contributed long ago may be counted as new.</li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="m-out">
+      <h2 id="m-out">The five outcomes</h2>
+      <p>Every first pull request falls into exactly one of these, judged at day 30.</p>
+      <div class="tablewrap"><table class="plain">
+        <thead><tr><th scope="col">Outcome</th><th scope="col">Rule</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Merged</th><td>GitHub recorded a merge by day 30.</td></tr>
+          <tr><th scope="row">Closed by its author</th><td>Closed without merging by day 30, by the person who opened it.</td></tr>
+          <tr><th scope="row">Closed by someone else</th><td>Closed without merging by day 30, by another person or by a bot.</td></tr>
+          <tr><th scope="row">Open, with a reply</th><td>Still open at day 30, and a person other than the author had commented or reviewed.</td></tr>
+          <tr><th scope="row">Open, no reply from a person</th><td>Still open at day 30, with no comment or review from a person other than the author.</td></tr>
+        </tbody>
+      </table></div>
+      <p>A pull request closed on day 5 and reopened on day 10 is open at day 30. Where GitHub does not say who closed a pull request, it is listed separately and never guessed.</p>
+    </section>
+
+    <section aria-labelledby="m-reply">
+      <h2 id="m-reply">Replies</h2>
+      <p><strong>Reply from the project within 7 days</strong> means a comment or review, within 7 days, from someone who belongs to the project. Two things make a person part of the project:</p>
+      <ul>
+        <li>GitHub labels them an owner, member or collaborator of the repository, or</li>
+        <li>they merged a pull request in that repository during the 24 months.</li>
+      </ul>
+      <p>The second rule is needed because GitHub hides the first for people who keep their organisation membership private. In one repository checked on 1 December 2026, five of the six people merging pull requests were labelled as ordinary contributors.</p>
+      <ul>
+        <li>The page also gives the figure for a reply from <strong>anyone</strong> other than the author. That figure does not depend on either rule.</li>
+        <li>If a pull request began as a draft, the 7 days start when it was marked ready. Drafts never marked ready are counted separately and left out of the reply figures.</li>
+        <li>Comments from bots, and the author's own comments, are not replies.</li>
+        <li><strong>Limit.</strong> In a repository where a bot performs every merge, only GitHub's label is available, so project replies there may be undercounted.</li>
+        <li><strong>Limit.</strong> GitHub reports a person's role as it is today, not as it was on the day of the comment.</li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="m-person">
+      <h2 id="m-person">Who is a person</h2>
+      <p>A pull request or comment is treated as automated when its author:</p>
+      <ul>
+        <li>is marked as a bot by GitHub, or has a name ending in <code>[bot]</code></li>
+        <li>has a name ending in <code>-bot</code>, <code>_bot</code>, <code>-robot</code>, <code>-ci</code> or <code>-automation</code></li>
+        <li>is on a list of known automated accounts that run as ordinary accounts</li>
+      </ul>
+      <p>Before publishing, the 50 accounts that comment most are reviewed by hand, and any bot the rules missed is added to the list. A deleted account is unknown: it is left out of every figure and counted above.</p>
+    </section>
+
+    <section aria-labelledby="m-period">
+      <h2 id="m-period">The application period</h2>
+      <p>From the moment Google announces the accepted organisations to the proposal deadline, from Google's published timeline. These dates were fixed before any pull request was collected.</p>
+      <div class="tablewrap"><table class="plain">
+        <thead><tr><th scope="col">Year</th><th scope="col">From</th><th scope="col">To</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">2025</th><td>27 February 2025, 18:00 UTC</td><td>8 April 2025, 18:00 UTC</td></tr>
+          <tr><th scope="row">2026</th><td>19 February 2026, 18:00 UTC</td><td>31 March 2026, 18:00 UTC</td></tr>
+        </tbody>
+      </table></div>
+      <ul>
+        <li>A pull request counts as "in the period" for a year only if the organisation was accepted that year.</li>
+        <li>Every figure is given for the whole 24 months, in the period, and outside it.</li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="m-compare">
+      <h2 id="m-compare">How the comparison is made</h2>
+      <ul>
+        <li><strong>Inside each repository first, then combined.</strong> The share merged in the period is compared with the share merged outside it within one repository, and those results are combined two ways: an equal-weight average, and a Mantel-Haenszel test.</li>
+        <li><strong>The pooled total is never the headline.</strong> Adding every repository together lets one busy repository decide the answer.</li>
+        <li><strong>Each repository is left out in turn</strong>, and the result is also given with the largest repository removed.</li>
+        <li><strong>Established contributors</strong> are the comparison group: pull requests from people whose first pull request in that repository was opened at least 180 days earlier. A plain "not their first" would include an applicant's second and third pull request of the same season.</li>
+        <li><strong>Whether first pull requests dropped more</strong> is tested directly: the odds ratio for first pull requests is divided by the odds ratio for established contributors, in the repositories where both can be compared. A ratio below 1, with a range that stays below 1, means the drop was larger for first pull requests.</li>
+        <li>For established contributors only "merged by day 30" is compared. Their closures and replies are not collected.</li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="m-repo">
+      <h2 id="m-repo">Which repository, and which organisations have no figures</h2>
+      <p>The list of organisations and each one's source-code link come from Google Summer of Code's own list for 2026.</p>
+      <ul>
+        <li><strong>A link to one repository:</strong> that repository is used.</li>
+        <li><strong>A link to a GitHub account:</strong> the repository with the most pull requests in the last 12 months is used, if it had at least 20. Websites, documentation, idea lists, forks, mirrors and archived repositories are passed over.</li>
+        <li><strong>Every choice was reviewed</strong>, and each one changed by hand is recorded with its reason in <code>config/overrides.csv</code>.</li>
+        <li><strong>One repository is not the whole organisation.</strong> Many organisations work across several.</li>
+      </ul>
+      <div class="tablewrap"><table class="plain">
+        <thead><tr><th scope="col">Case</th><th scope="col">What the page shows</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Umbrella organisation</th><td>"Umbrella organisation: see its member projects". Not scored in this version.</td></tr>
+          <tr><th scope="row">Code hosted elsewhere</th><td>"Code is not on GitHub, so it is not covered".</td></tr>
+          <tr><th scope="row">Mirror</th><td>"Mirror: the project lives elsewhere".</td></tr>
+          <tr><th scope="row">Merges outside GitHub</th><td>At least 20 pull requests closed in a year and fewer than 5% recorded as merged: the figures are not shown, because they would mislead.</td></tr>
+          <tr><th scope="row">Quiet</th><td>"No merges in the last 90 days".</td></tr>
+          <tr><th scope="row">Outside pull requests switched off</th><td>"Not accepting outside pull requests (maintainer's choice)".</td></tr>
+          <tr><th scope="row">Removed</th><td>"Removed at the organisation's request", with no figures.</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <section aria-labelledby="m-small">
+      <h2 id="m-small">Small numbers and missing data</h2>
+      <ul>
+        <li>Every figure is shown as a count, such as "7 of 12".</li>
+        <li><strong>A percentage appears only when there are 10 or more first pull requests.</strong> Below that the counts appear with "Too few to give a rate".</li>
+        <li>The table is alphabetical and cannot be sorted by any rate. There is no list of best or worst organisations.</li>
+        <li><strong>A value that could not be read is missing, never zero.</strong> The page shows "Not available".</li>
+        <li>For each repository, the number of pull requests collected must equal the total GitHub reports. If not, the repository is not published.</li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="m-privacy">
+      <h2 id="m-privacy">Privacy</h2>
+      <ul>
+        <li>The published files contain no usernames. In the working database, names are replaced by coded identifiers.</li>
+        <li>The evidence lists pull request numbers. A number leads to a public GitHub page that shows who opened it. It is there so anyone can check a count, and it lists only what is already public.</li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="m-checks">
+      <h2 id="m-checks">Checks</h2>
+      <ul>
+        <li>Automated tests for every rule on this page.</li>
+        <li>Outcomes worked out a second time through a different GitHub interface for a random sample, and compared.</li>
+        <li>15 first pull requests from each of the five outcomes, picked at random and checked by hand against GitHub. <em>To be done before publication.</em></li>
+        <li>The 50 most frequent commenters reviewed for bots. <em>To be done before publication.</em></li>
+        <li>The page sent to maintainers of 30 organisations, with two weeks to reply. <em>To be done before publication.</em></li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="m-limits">
+      <h2 id="m-limits">What this cannot tell you</h2>
+      <ul>
+        <li><strong>Not anyone's chances.</strong> The figures describe past pull requests from other people.</li>
+        <li><strong>Not why.</strong> A lower figure in the application period may reflect more pull requests, a different mix of people, the kind of change proposed, or maintainers' time. The data cannot separate these.</li>
+        <li><strong>Not the whole picture.</strong> Only GitHub activity is counted. Discussion in chat or on mailing lists is invisible here, and so is work merged by other routes.</li>
+        <li><strong>Two seasons.</strong> The comparison covers the 2025 and 2026 application periods only.</li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="m-who">
+      <h2 id="m-who">Who made this, and earlier work</h2>
+      <p>Designed, specified, validated and run by Murthy Roshan. The code was written by an AI assistant (Claude) to that specification. Not affiliated with Google or Google Summer of Code.</p>
+      <ul>
+        <li>Hoshikawa et al., "A Longitudinal Analysis of Good First Issue Practices" (2026), arXiv 2604.27532</li>
+        <li>officialasishkumar/firstmerge: first-time contributors in 77 CNCF projects</li>
+        <li>git-into-gsoc: choosing organisations and issues</li>
+        <li>CHAOSS, "Time to First Response"</li>
+      </ul>
+    </section>
+  </main>
+</div>
+<script src="method.js"></script>
+</body>
+</html>

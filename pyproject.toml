@@ -1,0 +1,12 @@
+[project]
+name = "mergeseason"
+version = "0.1.0"
+description = "What happens to first pull requests in Google Summer of Code organisations, and whether it differs in the application period."
+requires-python = ">=3.11"
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

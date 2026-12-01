@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="robots" content="noindex">
+<title>MergeSeason</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+  <p class="mock" id="banner"><strong>Preview, not published.</strong> Collection is still running and the hand checks have not been done. Figures will change.</p>
+
+  <header>
+    <h1>MergeSeason</h1>
+    <p class="lede">What happened to first pull requests in Google Summer of Code organisations, and whether it differed during the application period.</p>
+    <p class="fine">Not affiliated with Google or Google Summer of Code. Last updated: <span id="updated">loading</span>.</p>
+  </header>
+
+  <nav aria-label="Pages">
+    <a href="index.html" aria-current="page">Organisations</a>
+    <a href="findings.html">Findings</a>
+    <a href="method.html">How this is measured</a>
+    <a href="maintainers.html">For maintainers</a>
+  </nav>
+
+  <main>
+    <section aria-labelledby="h-read">
+      <h2 id="h-read">Read this first</h2>
+      <ul class="read">
+        <li><strong>These are past results, not your chances.</strong> Each figure counts what happened to other people's first pull requests, including staff joining a project and people who talked to the maintainers first.</li>
+        <li><strong>A higher figure is not a reason to apply.</strong> Organisations choose contributors for their proposal, their fit and how they work with mentors.</li>
+        <li><strong>Only GitHub is counted.</strong> Many projects discuss work in chat or on mailing lists, which this page cannot see.</li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="h-find">
+      <h2 id="h-find">Findings so far</h2>
+      <div class="finding" id="finding"><div class="stat"><b>Loading</b><span>the comparison is being read</span></div></div>
+      <p class="fine" id="finding-note"></p>
+      <p class="fine"><a href="findings.html">The checks on this comparison, and the figures month by month</a></p>
+    </section>
+
+    <section aria-labelledby="h-orgs">
+      <h2 id="h-orgs">Organisations</h2>
+      <div class="controls">
+        <div><label for="q">Find an organisation or technology</label><input id="q" type="search" placeholder="e.g. python, rust, Qubes" autocomplete="off"></div>
+        <div><label for="period">Show first pull requests opened</label>
+          <select id="period">
+            <option value="all">In the last 24 months</option>
+            <option value="in">In the application period</option>
+            <option value="out">Outside the application period</option>
+          </select></div>
+      </div>
+      <p class="fine" id="count" role="status" aria-live="polite"></p>
+
+      <div class="tablewrap" tabindex="0" role="region" aria-labelledby="cap">
+        <table>
+          <caption id="cap">First pull requests, <span id="cap-period">opened in the last 24 months</span>. Listed alphabetically. A first pull request is the first one a person ever opened in that repository. Each is judged 30 days after it was opened. The application period runs from the day Google announced the accepted organisations to the proposal deadline, in each year the organisation was accepted.</caption>
+          <thead><tr>
+            <th scope="col">Organisation and repository</th>
+            <th scope="col">First pull requests</th>
+            <th scope="col">Merged by day 30</th>
+            <th scope="col">Reply from the project within 7 days</th>
+            <th scope="col">Open at day 30 with no reply from a person</th>
+            <th scope="col">Notes</th>
+            <th scope="col">More</th>
+          </tr></thead>
+          <tbody id="rows"><tr><td colspan="7">Loading the figures.</td></tr></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Looking for a specific issue to start on? MergeSeason does not list issues. Tools such as git-into-gsoc check whether an issue is already taken.</p>
+    <p>Before you open a pull request: read the organisation's contributing guide and AI policy, say hello in its chat or mailing list, and comment on the issue first. Many maintainers are volunteers.</p>
+    <p>"All figures" lists every outcome and the pull request numbers behind each count. Each number links to a public GitHub page, which shows who opened it. Our own files contain no usernames.</p>
+    <p>Maintainer, and a figure looks wrong? See <a href="maintainers.html">For maintainers</a> for corrections and removal. Every rule is on <a href="method.html">How this is measured</a>.</p>
+    <p>The figures are also available as <a href="data/orgs.csv">a CSV file</a> and <a href="data/orgs.json">a JSON file</a>.</p>
+  </footer>
+</div>
+<script src="app.js"></script>
+</body>
+</html>

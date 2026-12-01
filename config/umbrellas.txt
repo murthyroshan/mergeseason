@@ -1,0 +1,14 @@
+# GSoC organisations whose listing covers many independent member projects (design spec, section 2, step 4).
+# One slug per line, as Google's API spells it. A first list for review: add or remove with a reason.
+numfocus
+python-software-foundation
+apache-software-foundation
+cncf
+the-linux-foundation
+eclipse-foundation
+owasp-foundation
+osgeo-open-source-geospatial-foundation
+jboss-community
+cern-hsf
+incf
+gnu-project-av

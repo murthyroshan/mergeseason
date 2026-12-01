@@ -1,0 +1,10 @@
+/data/
+*.db
+*.db.gz
+__pycache__/
+.pytest_cache/
+.env
+
+# The exported figures are held back until the hand checks in the design spec (section 4) are done.
+# Remove this line to publish them.
+/site/data/

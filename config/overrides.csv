@@ -1,0 +1,12 @@
+slug,action,repo,reason
+cbioportal-for-cancer-genomics,use,cBioPortal/cbioportal,"picker chose cBioLab, a prototype where the last 100 PRs are all by one person; cbioportal is the main project (473 PRs in 12 months, 27 authors in the last 100)"
+free-and-open-source-silicon-foundation,use,fossi-foundation/nix-eda,picker chose the foundation's website; nix-eda is the code repository with the most PRs in 12 months (62; open-pdks has 58)
+ioos,use,ioos/compliance-checker,"picker chose standard_knowledge, where 89 of the last 100 PRs are from bots; compliance-checker has more PRs from people (63 against 39)"
+jenkins-wp,use,jenkinsci/jenkins,picker only read the 30 most recently updated repositories and chose bom (86 of the last 100 PRs from a bot); jenkins is the main project (949 PRs against 328)
+the-mifos-initiative,use,openMF/web-app,picker only read the 30 most recently updated repositories; web-app has 1307 PRs in 12 months against 121
+opensuse-project,use,openSUSE/open-build-service,picker only read the 30 most recently updated repositories and chose mtui (77 of the last 100 PRs by one person); open-build-service has 1537 PRs against 614
+openwisp,use,openwisp/openwisp-controller,picker only read the 30 most recently updated repositories; openwisp-controller has 259 PRs in 12 months against 187
+flare,use,mandiant/capa,"the source link is a search page; capa is the FLARE team's main tool (228 PRs in 12 months, 30 authors in the last 100). speakeasy has more PRs but 97 of its last 100 are by one person"
+german-center-for-open-source-ai,use,gc-os-ai/pyaptamer,the source link points at the profile README; pyaptamer holds most of the account's PRs (357 in 12 months)
+learning-unlimited,use,learning-unlimited/ESP-Website,"skipped by the not-code rule because of the word Website in its name, but it is the project's application code (1502 PRs in 12 months)"
+typelevel,skip,,a federation of independent libraries with no main repository; the picker's choice (vulcan) has one human author in its last 100 PRs. Treated like an umbrella organisation in v1

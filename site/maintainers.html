@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="robots" content="noindex">
+<title>For maintainers · MergeSeason</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap prose">
+  <p class="mock"><strong>Preview, not published.</strong> Collection is still running and the hand checks have not been done. Figures will change.</p>
+
+  <header>
+    <h1>For maintainers</h1>
+    <p class="lede">If your organisation is listed here, this page says what the figures are, what they are not, and how to correct or remove them.</p>
+  </header>
+
+  <nav aria-label="Pages">
+    <a href="index.html">Organisations</a>
+    <a href="findings.html">Findings</a>
+    <a href="method.html">How this is measured</a>
+    <a href="maintainers.html" aria-current="page">For maintainers</a>
+  </nav>
+
+  <main>
+    <section aria-labelledby="f-what">
+      <h2 id="f-what">What is shown about your project</h2>
+      <ul>
+        <li>One repository, named on your row, chosen from the source-code link on your Google Summer of Code page.</li>
+        <li>For first pull requests opened there in the last 24 months: how many were merged, closed or still open 30 days later, and how many had a reply within 7 days.</li>
+        <li>The same figures for pull requests opened in the application period, and outside it.</li>
+        <li>The pull request numbers behind every count, so you can check them.</li>
+      </ul>
+      <p>No usernames are published. The full rules are on <a href="method.html">How this is measured</a>.</p>
+    </section>
+
+    <section aria-labelledby="f-not">
+      <h2 id="f-not">What it is not</h2>
+      <ul>
+        <li><strong>Not a ranking.</strong> Organisations are listed alphabetically and the table cannot be sorted by any rate. There is no list of best or worst.</li>
+        <li><strong>Not a judgement of your project.</strong> Closing a pull request is often the right call. A low merge share can mean high standards, a flood of low-effort submissions, or work that lands by another route.</li>
+        <li><strong>Not your whole project.</strong> Review in chat, on a mailing list or in another repository is invisible here. If most of your work happens elsewhere, the figures will understate it, and you can ask for a note or for removal.</li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="f-why">
+      <h2 id="f-why">Why this exists</h2>
+      <p>Each year many students open their first pull request during the application period, often without knowing how a project works or how busy its maintainers are. The aim is to show them plainly what usually happens, so they read the contributing guide, talk to the project first, and arrive with realistic expectations. Every page tells readers to do that before opening a pull request.</p>
+    </section>
+
+    <section aria-labelledby="f-fix">
+      <h2 id="f-fix">If something is wrong</h2>
+      <p>Please say so. Common cases:</p>
+      <ul>
+        <li><strong>The wrong repository was chosen.</strong> Tell us which repository first-time contributors should be measured in.</li>
+        <li><strong>Your project merges outside GitHub</strong>, for example by pushing commits after review, so merged work shows as closed. The figures are then withheld and the row says so.</li>
+        <li><strong>An automated account is counted as a person.</strong> Tell us the account and it is added to the list.</li>
+        <li><strong>A count looks wrong.</strong> Tell us the pull request number and what you expected.</li>
+      </ul>
+      <p id="contact">How to reach us: a link to the correction form will be added here at launch. Corrections are applied in the next daily update, and a short note of each one is kept in the public change log.</p>
+    </section>
+
+    <section aria-labelledby="f-remove">
+      <h2 id="f-remove">Removal</h2>
+      <p>Any maintainer of a listed organisation can ask for its figures to be removed, without giving a reason. The organisation then stays in the list as "Removed at the organisation's request", with no figures, so that its absence is not misread.</p>
+    </section>
+  </main>
+</div>
+</body>
+</html>
