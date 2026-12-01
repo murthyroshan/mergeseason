@@ -376,3 +376,14 @@ def test_an_export_that_differs_from_the_published_one_by_more_than_a_fifth_is_h
     assert "first pull requests changed from 500 to 300" in export.too_different(published, [entry(60)] * 5)
     assert "organisations with figures changed from 5 to 3" in export.too_different(published, [entry(100)] * 3)
     assert export.too_different([], [entry(100)] * 5) is None                              # nothing published yet
+
+
+def test_the_reviewed_picks_in_config_are_used_before_the_pickers_own_output(tmp_path, monkeypatch):
+    (tmp_path / "data").mkdir()
+    (tmp_path / "config").mkdir()
+    monkeypatch.setattr(cli, "DATA", tmp_path / "data")
+    monkeypatch.setattr(cli, "CONFIG", tmp_path / "config")
+    (tmp_path / "data" / "picks_2026.csv").write_text("slug,name,status,repo,reason\na,A,scored,acme/raw,x\n", encoding="utf-8")
+    assert cli.scored_picks(2026) == {"acme/raw": "a"}
+    (tmp_path / "config" / "picks_2026.csv").write_text("slug,name,status,repo,reason\na,A,scored,acme/reviewed,x\n", encoding="utf-8")
+    assert cli.scored_picks(2026) == {"acme/reviewed": "a"}

@@ -11,6 +11,12 @@ python -m mergeseason export            # writes site/data/ only if the totals l
 
 The published files change only when `export` succeeds. If any step fails, yesterday's files stay live.
 
+## The scheduled job
+
+`.github/workflows/daily.yml` does the same on GitHub each day at 01:30 UTC: fetch the newest backup from the private repository, collect, back up, export, publish. It runs only while the repository variable `DAILY_ENABLED` is `true`. To pause it, set the variable to anything else.
+
+It needs two secrets: `COLLECT_TOKEN` (read-only, public repositories) and `DATA_REPO_TOKEN` (contents read and write, on the private backup repository only).
+
 ## Where to look first
 
 | What | Where |
@@ -68,4 +74,4 @@ python -m mergeseason export
 ## Never
 - Never publish `data/`. It holds GitHub's original responses, which contain usernames.
 - Never edit `config/periods.json` after collection has started.
-- Never run `pick` over a reviewed `data/picks_<year>.csv` before a launch; corrections go in `config/overrides.csv`.
+- Never replace the reviewed `config/picks_<year>.csv` before a launch; corrections go in `config/overrides.csv`.

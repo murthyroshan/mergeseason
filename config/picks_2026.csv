@@ -1,0 +1,184 @@
+slug,name,status,repo,prs_12m,merged_12m,closed_unmerged_12m,merged_90d,pr_policy,pr_total,reason,source_code
+52north-spatial-information-research-gmbh,52°North Spatial Information Research GmbH,scored,52North/WeatherRoutingTool,99,8,77,2,ALL,147,most PRs in 12 months among 8 usable repositories (8 skipped),https://github.com/52North
+aboutcode,AboutCode,scored,aboutcode-org/scancode-toolkit,378,48,63,18,ALL,1822,most PRs in 12 months among 8 usable repositories (5 skipped),https://github.com/aboutcode-org
+accord-project,Accord Project,scored,accordproject/template-playground,471,148,245,35,ALL,749,most PRs in 12 months among 8 usable repositories (5 skipped),https://github.com/accordproject
+alaska,Alaska,not_code,uaanchorage/GSoC,,,,,,,no usable repository: all are not_code,https://github.com/uaanchorage/GSoC
+ankidroid,AnkiDroid,scored,ankidroid/Anki-Android,2320,1920,304,963,ALL,13540,the organisation links to this repository,https://github.com/ankidroid/Anki-Android
+aossie,AOSSIE,scored,AOSSIE-Org/OpenVerifiableLLM,279,166,69,138,ALL,306,most PRs in 12 months among 8 usable repositories (2 skipped),https://github.com/AOSSIE-Org
+apache-software-foundation,Apache Software Foundation,umbrella,,,,,,,,listed in config/umbrellas.txt,https://github.com/apache
+api-dash,API Dash,scored,foss42/apidash,757,248,400,24,ALL,1308,the organisation links to this repository,https://github.com/foss42/apidash
+ardupilot,ArduPilot,scored,ArduPilot/ardupilot,3361,1827,634,563,ALL,27538,most PRs in 12 months among 8 usable repositories (7 skipped),https://github.com/ArduPilot
+blender-foundation,Blender Foundation,not_covered,,,,,,,,source link is not on GitHub,https://projects.blender.org/blender/blender
+boa,Boa,scored,boa-dev/boa,706,385,229,27,ALL,4469,the organisation links to this repository,https://github.com/boa-dev/boa
+brl-cad,BRL-CAD,too_few_prs,BRL-CAD/brlcad,10,1,2,1,ALL,162,the organisation links to this repository; under 20 PRs in 12 months,https://github.com/BRL-CAD/brlcad
+c2si,C2SI,scored,c2siorg/dataloom,425,265,123,89,ALL,447,most PRs in 12 months among 8 usable repositories (3 skipped),https://github.com/c2siorg
+cbioportal-for-cancer-genomics,cBioPortal for Cancer Genomics,scored,cBioPortal/cBioLab,499,468,13,468,ALL,499,most PRs in 12 months among 8 usable repositories (3 skipped),https://github.com/cBioPortal
+ccextractor-development,CCExtractor Development,scored,CCExtractor/ccextractor,574,362,169,94,ALL,1783,most PRs in 12 months among 8 usable repositories (8 skipped),https://github.com/CCExtractor
+ceph,Ceph,scored,ceph/ceph,7933,4661,1189,1703,ALL,74482,most PRs in 12 months among 8 usable repositories (7 skipped),https://github.com/ceph
+cern-hsf,CERN-HSF,umbrella,,,,,,,,listed in config/umbrellas.txt,https://github.com/HSF
+cgal-project,CGAL Project,scored,CGAL/cgal,607,392,70,160,ALL,6050,the organisation links to this repository,https://github.com/CGAL/cgal
+checkstyle,checkstyle,scored,checkstyle/checkstyle,3809,2453,930,903,ALL,16363,most PRs in 12 months among 8 usable repositories (3 skipped),https://github.com/checkstyle
+circuitverseorg,CircuitVerse.org,scored,circuitverse/CircuitVerse,800,152,403,21,ALL,4985,most PRs in 12 months among 8 usable repositories (9 skipped),https://github.com/circuitverse
+cncf,CNCF,umbrella,,,,,,,,listed in config/umbrellas.txt,https://github.com/cncf/
+criu,CRIU,scored,checkpoint-restore/criu,448,234,104,100,ALL,1725,the organisation links to this repository,https://github.com/checkpoint-restore/criu
+cuneiform-digital-library-initiative-cdli,Cuneiform Digital Library Initiative (CDLI),not_covered,,,,,,,,source link is not on GitHub,https://gitlab.com/cdli/framework
+d-language-foundation,D Language Foundation,scored,dlang/dmd,1789,1506,158,445,ALL,19991,most PRs in 12 months among 8 usable repositories (12 skipped),https://github.com/dlang
+dart,Dart,scored,dart-lang/native,626,513,85,133,ALL,1842,most PRs in 12 months among 8 usable repositories (2 skipped),https://github.com/dart-lang/
+data-for-the-common-good,Data for the Common Good,scored,chicagopcdc/gearbox-frontend,86,47,15,8,ALL,388,most PRs in 12 months among 8 usable repositories (14 skipped),https://github.com/chicagopcdc
+dbpedia,DBpedia,scored,dbpedia/databus-python-client,56,27,17,12,ALL,73,most PRs in 12 months among 8 usable repositories (3 skipped),https://github.com/dbpedia/
+debian,Debian,not_covered,,,,,,,,source link is not on GitHub,https://salsa.debian.org
+deepchem,DeepChem,quiet,deepchem/deepchem,567,31,90,0,ALL,3352,the organisation links to this repository,https://github.com/deepchem/deepchem
+django-software-foundation-8o,Django Software Foundation,scored,django/django,2011,761,913,189,ALL,22281,the organisation links to this repository,https://github.com/django/django
+dora-rs-tb,dora-rs,scored,dora-rs/dora,2266,1642,556,656,ALL,3243,most PRs in 12 months among 8 usable repositories (9 skipped),https://github.com/dora-rs
+drupal-association,Drupal Association,not_covered,,,,,,,,source link is not on GitHub,https://git.drupalcode.org/project/drupal.git
+eclipse-foundation,Eclipse Foundation,umbrella,,,,,,,,listed in config/umbrellas.txt,https://github.com/eclipse
+erofs-filesystem,EROFS filesystem,not_covered,,,,,,,,source link is not on GitHub,https://git.kernel.org/pub/scm/linux/kernel/git/xiang/erofs-utils.git
+ffmpeg,FFmpeg,not_covered,,,,,,,,source link is not on GitHub,https://git.ffmpeg.org/ffmpeg.git
+flare,FLARE,needs_review,,,,,,,,source link is missing or is not an account or repository,https://github.com/search?q=topic%3Agsoc-2026+org%3Amandiant&type=Repositories
+fortran-lang,Fortran-lang,scored,fortran-lang/stdlib,137,100,14,37,ALL,670,most PRs in 12 months among 8 usable repositories (7 skipped),https://github.com/fortran-lang
+fossasia-bg,FOSSASIA,scored,fossasia/eventyay,3052,2030,940,799,ALL,5776,most PRs in 12 months among 8 usable repositories (1 skipped),https://github.com/fossasia
+fossology,FOSSology,scored,fossology/fossology,638,253,320,61,ALL,2332,the organisation links to this repository,https://github.com/fossology/fossology
+free-and-open-source-silicon-foundation,Free and Open Source Silicon Foundation,scored,fossi-foundation/fossi-foundation-web,73,66,6,6,ALL,300,most PRs in 12 months among 8 usable repositories (3 skipped),https://github.com/fossi-foundation
+freecad,FreeCAD,scored,freecad/FreeCAD,4652,3367,759,1041,ALL,20362,the organisation links to this repository,https://github.com/freecad/freecad
+gambit-the-package-for-computation-in-game-theory,Gambit: The package for computation in game theory,scored,gambitproject/gambit,411,356,47,98,COLLABORATORS_ONLY,670,the organisation links to this repository,https://github.com/gambitproject/gambit/
+gemini-cli,Gemini CLI,scored,google-gemini/gemini-cli,7612,3281,4061,260,ALL,13552,the organisation links to this repository,https://github.com/google-gemini/gemini-cli/
+genome-assembly-and-annotation,Genome Assembly and Annotation,scored,Ensembl/ensembl-client,170,158,7,60,ALL,1412,most PRs in 12 months among 8 usable repositories (0 skipped),https://github.com/Ensembl
+geomscale,GeomScale,scored,GeomScale/volesti,109,12,75,7,ALL,389,most PRs in 12 months among 8 usable repositories (2 skipped),https://github.com/GeomScale
+german-center-for-open-source-ai,German Center for Open Source AI,not_code,gc-os-ai/.github,,,,,,,no usable repository: all are not_code,https://github.com/gc-os-ai/.github/blob/main/profile/README.md
+git,Git,mirror,git/git,,,,,,,no usable repository: all are mirror,https://github.com/git/git
+global-alliance-for-genomics-and-health,Global Alliance for Genomics and Health,scored,ga4gh/ga4gh-sdk,139,133,6,134,ALL,208,most PRs in 12 months among 8 usable repositories (5 skipped),https://github.com/ga4gh
+gnome-foundation,GNOME Foundation,not_covered,,,,,,,,source link is not on GitHub,https://gitlab.gnome.org/
+gnu-compiler-collection-gcc,GNU Compiler Collection (GCC),not_covered,,,,,,,,source link is not on GitHub,https://gcc.gnu.org/git.html
+gnu-image-manipulation-program,GNU Image Manipulation Program,not_covered,,,,,,,,source link is not on GitHub,https://gitlab.gnome.org/GNOME/gimp/
+gnu-mailman,GNU Mailman,not_covered,,,,,,,,source link is not on GitHub,https://gitlab.com/mailman
+gnu-octave,GNU Octave,not_covered,,,,,,,,source link is not on GitHub,https://hg.savannah.gnu.org/hgweb/octave
+gnu-project-av,GNU Project,umbrella,,,,,,,,listed in config/umbrellas.txt,https://savannah.gnu.org
+gnu-radio,GNU Radio,scored,gnuradio/gnuradio,237,105,70,32,ALL,5672,the organisation links to this repository,https://github.com/gnuradio/gnuradio
+gprmax,gprMax,scored,gprMax/gprMax,398,270,110,149,ALL,583,the organisation links to this repository,https://github.com/gprMax/gprMax
+grame,GRAME,scored,grame-cncm/faust,175,67,70,41,ALL,663,the organisation links to this repository,https://github.com/grame-cncm/faust
+graphite,Graphite,scored,GraphiteEditor/Graphite,1259,944,270,426,ALL,3304,the organisation links to this repository,https://github.com/GraphiteEditor/Graphite
+haiku,Haiku,not_covered,,,,,,,,source link is not on GitHub,https://www.haiku-os.org/guides/building/get-source-git
+haskellorg,Haskell.org,scored,haskell/cabal,1037,411,496,102,ALL,6143,most PRs in 12 months among 8 usable repositories (1 skipped),https://github.com/haskell/
+humanai,HumanAI,quiet,humanai-foundation/RenAIssance,98,1,16,0,ALL,120,most PRs in 12 months among 7 usable repositories (1 skipped),https://github.com/humanai-foundation
+incf,INCF,umbrella,,,,,,,,listed in config/umbrellas.txt,https://github.com/INCF
+international-catrobat-association,International Catrobat Association,scored,Catrobat/Catroweb,677,624,35,340,ALL,7659,most PRs in 12 months among 8 usable repositories (18 skipped),https://github.com/Catrobat/
+internet-archive,Internet Archive,scored,internetarchive/openlibrary,2111,1483,429,639,ALL,8880,most PRs in 12 months among 8 usable repositories (2 skipped),https://github.com/internetarchive
+invesalius,Invesalius,scored,invesalius/invesalius3,346,169,74,35,ALL,962,the organisation links to this repository,https://github.com/invesalius/invesalius3
+ioos,IOOS,scored,ioos/standard_knowledge,39,31,4,6,ALL,321,most PRs in 12 months among 8 usable repositories (1 skipped),https://github.com/ioos
+jabref-ev,JabRef e.V.,scored,JabRef/jabref,2177,1627,493,611,ALL,12631,the organisation links to this repository,https://github.com/JabRef/jabref
+jboss-community,JBoss Community,umbrella,,,,,,,,listed in config/umbrellas.txt,https://github.com/jbossas
+jderobot,JdeRobot,scored,jderobot/RoboticsAcademy,531,419,100,94,ALL,2372,most PRs in 12 months among 8 usable repositories (8 skipped),https://github.com/jderobot
+jenkins-wp,Jenkins,scored,jenkinsci/bom,328,181,141,51,ALL,7584,most PRs in 12 months among 8 usable repositories (3 skipped),https://github.com/jenkinsci/
+jitsi,Jitsi,scored,jitsi/jitsi-meet,1311,890,262,387,ALL,11293,most PRs in 12 months among 8 usable repositories (4 skipped),https://github.com/jitsi/
+joomla,Joomla!,scored,joomla/joomla-cms,1521,868,304,199,ALL,29937,the organisation links to this repository,https://github.com/joomla/joomla-cms
+joplin,Joplin,scored,laurent22/joplin,1603,1033,557,208,ALL,8531,the organisation links to this repository,https://github.com/laurent22/joplin/
+json-schema,JSON Schema,scored,json-schema-org/JSON-Schema-Test-Suite,416,306,65,54,ALL,956,most PRs in 12 months among 8 usable repositories (7 skipped),https://github.com/json-schema-org
+kde-community,KDE Community,not_covered,,,,,,,,source link is not on GitHub,https://invent.kde.org
+kiwix,Kiwix,scored,kiwix/kiwix-android,399,320,47,109,ALL,2526,most PRs in 12 months among 8 usable repositories (7 skipped),https://www.github.com/kiwix
+kolibrios-project-team,KolibriOS Project Team,too_few_prs,KolibriOS/kolibrios,0,0,0,0,ALL,0,most PRs in 12 months among 5 usable repositories (6 skipped); under 20 PRs in 12 months,https://github.com/KolibriOS
+konflux,Konflux,scored,konflux-ci/konflux-ci,4878,4156,659,1062,ALL,9680,most PRs in 12 months among 8 usable repositories (1 skipped),https://github.com/konflux-ci
+kornia,Kornia,scored,kornia/kornia-rs,544,357,149,113,ALL,1028,the organisation links to this repository,https://github.com/kornia/kornia-rs
+kotlin-foundation,Kotlin Foundation,scored,jetbrains/kotlin,4587,3673,486,1967,ALL,10140,the organisation links to this repository,https://github.com/jetbrains/kotlin
+kubeflow,Kubeflow,scored,kubeflow/pipelines,1931,1187,627,573,ALL,11164,most PRs in 12 months among 8 usable repositories (9 skipped),https://github.com/kubeflow
+kubevirt,KubeVirt,scored,kubevirt/kubevirt,3260,2073,803,636,ALL,15744,most PRs in 12 months among 8 usable repositories (0 skipped),https://github.com/kubevirt
+lablua,LabLua,not_covered,,,,,,,,source link is not on GitHub,http://www.lua.inf.puc-rio.br/projects.html
+learning-equality,Learning Equality,scored,learningequality/kolibri,950,805,71,272,ALL,9597,the organisation links to this repository,https://github.com/learningequality/kolibri
+learning-unlimited,Learning Unlimited,needs_review,,,,,,,,"no usable repository: all are fork, not_code",https://github.com/learning-unlimited
+librecube-initiative,LibreCube Initiative,not_covered,,,,,,,,source link is not on GitHub,https://gitlab.com/librecube
+librehealth,LibreHealth,not_covered,,,,,,,,source link is not on GitHub,https://gitlab.com/librehealth
+libreoffice,LibreOffice,not_covered,,,,,,,,source link is not on GitHub,https://www.libreoffice.org/about-us/source-code/
+libssh,libssh,not_covered,,,,,,,,source link is not on GitHub,https://git.libssh.org/projects/libssh.git
+liquid-galaxy-project,Liquid Galaxy project,quiet,LiquidGalaxyLAB/lg-rpg,101,100,1,0,ALL,101,most PRs in 12 months among 8 usable repositories (4 skipped),https://github.com/LiquidGalaxyLAB/
+llvm-compiler-infrastructure,LLVM Compiler Infrastructure,scored,llvm/llvm-project,62418,48306,5589,16333,ALL,141695,the organisation links to this repository,https://github.com/llvm/llvm-project/
+machine-learning-for-science-ml4sci,Machine Learning for Science (ML4SCI),scored,ML4SCI/DeepLense,145,5,11,5,ALL,220,most PRs in 12 months among 8 usable repositories (4 skipped),https://github.com/ML4SCI
+malariagen,MalariaGEN,scored,malariagen/malariagen-data-python,359,171,65,4,ALL,767,most PRs in 12 months among 8 usable repositories (2 skipped),https://github.com/malariagen/
+mariadb,MariaDB,scored,MariaDB/server,1803,977,305,346,ALL,6259,the organisation links to this repository,https://github.com/MariaDB/server
+mdanalysis,MDAnalysis,scored,MDAnalysis/mdanalysis,221,86,82,24,ALL,2734,the organisation links to this repository,https://github.com/MDAnalysis/mdanalysis
+meshery,Meshery,scored,meshery/meshery,5371,3120,1031,1033,ALL,17054,most PRs in 12 months among 8 usable repositories (3 skipped),https://github.com/meshery
+metabrainz-foundation-inc,MetaBrainz Foundation Inc,scored,metabrainz/picard,848,781,55,232,ALL,3648,most PRs in 12 months among 8 usable repositories (5 skipped),https://github.com/metabrainz
+metacall,MetaCall,scored,metacall/core,289,131,125,48,ALL,681,most PRs in 12 months among 8 usable repositories (8 skipped),https://github.com/metacall
+metaflow,Metaflow,scored,Netflix/metaflow,521,170,211,20,ALL,2513,the organisation links to this repository,https://github.com/Netflix/metaflow
+metasploit,Metasploit,scored,rapid7/metasploit-framework,1137,797,212,222,ALL,15037,the organisation links to this repository,https://github.com/rapid7/metasploit-framework
+mit-app-inventor,MIT App Inventor,scored,mit-cml/appinventor-sources,446,204,120,59,ALL,2614,the organisation links to this repository,https://github.com/mit-cml/appinventor-sources
+mixxx,Mixxx,scored,mixxxdj/mixxx,1301,796,165,266,ALL,8976,the organisation links to this repository,https://github.com/mixxxdj/mixxx
+mllam,MLLAM,scored,mllam/neural-lam,451,133,231,39,ALL,558,the organisation links to this repository,https://github.com/mllam/neural-lam
+mofa-org,MoFA Org,scored,mofa-org/mofa,908,379,129,8,ALL,1032,most PRs in 12 months among 8 usable repositories (5 skipped),https://github.com/mofa-org
+moganlab,MoganLab,scored,MoganLab/mogan,2207,1855,227,269,ALL,4068,the organisation links to this repository,https://github.com/XmacsLabs/mogan
+national-resource-for-network-biology-nrnb,National Resource for Network Biology (NRNB),too_few_prs,nrnb/GoogleSummerOfCode,0,0,0,0,ALL,1,most PRs in 12 months among 8 usable repositories (13 skipped); under 20 PRs in 12 months,https://github.com/nrnb
+neovim,Neovim,scored,neovim/neovim,4267,3458,629,745,ALL,26601,the organisation links to this repository,https://github.com/neovim/neovim
+neuroinformatics-unit,Neuroinformatics Unit,scored,neuroinformatics-unit/movement,318,161,83,49,ALL,759,most PRs in 12 months among 8 usable repositories (4 skipped),https://github.com/neuroinformatics-unit
+neutralinojs,Neutralinojs,scored,neutralinojs/neutralinojs,275,137,97,17,ALL,581,most PRs in 12 months among 8 usable repositories (13 skipped),https://github.com/neutralinojs
+nixos-foundation,NixOS Foundation,scored,nixos/nixpkgs,119285,98972,11388,28874,ALL,533307,the organisation links to this repository,https://github.com/nixos/nixpkgs
+numfocus,NumFOCUS,umbrella,,,,,,,,listed in config/umbrellas.txt,https://github.com/numfocus/gsoc#organizations-confirmed-under-numfocus-umbrella
+omegaup,omegaUp,scored,omegaup/omegaup,1033,653,158,173,ALL,5859,most PRs in 12 months among 8 usable repositories (6 skipped),https://github.com/omegaup
+open-food-facts,Open Food Facts,scored,openfoodfacts/openfoodfacts-server,2355,1840,232,823,ALL,11022,most PRs in 12 months among 8 usable repositories (4 skipped),https://github.com/openfoodfacts
+open-genome-informatics,Open Genome Informatics,not_covered,,,,,,,,source link is not on GitHub,http://gmod.org/wiki/Source_Code_Repositories
+open-healthcare-network,Open HealthCare Network,scored,ohcnetwork/care_fe,1694,1118,561,335,ALL,9833,most PRs in 12 months among 8 usable repositories (1 skipped),https://github.com/ohcnetwork/
+open-robotics,Open Robotics,scored,openrobotics/ros-central-registry,103,81,19,13,ALL,162,most PRs in 12 months among 5 usable repositories (4 skipped),https://github.com/openrobotics
+open-science-initiative-for-perfusion-imaging,Open Science Initiative for Perfusion Imaging,scored,OSIPI/TF2.4_IVIM-MRI_CodeCollection,57,40,11,15,ALL,164,most PRs in 12 months among 8 usable repositories (3 skipped),https://github.com/OSIPI
+open-science-labs,Open Science Labs,too_few_prs,OpenScienceLabs/connecting-osp,2,0,0,0,ALL,5,most PRs in 12 months among 8 usable repositories (12 skipped); under 20 PRs in 12 months,https://github.com/OpenScienceLabs
+open-technologies-alliance-gfoss,Open Technologies Alliance - GFOSS,scored,eellak/fossbot-platform,36,17,18,13,ALL,74,most PRs in 12 months among 7 usable repositories (23 skipped),https://github.com/eellak
+open-transit-software-foundation,Open Transit Software Foundation,scored,onebusaway/maglev,1079,824,175,307,ALL,1245,most PRs in 12 months among 8 usable repositories (3 skipped),https://github.com/onebusaway
+openafs,OpenAFS,not_covered,,,,,,,,source link is not on GitHub,https://git.openafs.org/?p=openafs.git;a=summary
+openastronomy,OpenAstronomy,not_covered,,,,,,,,source link is not on GitHub,http://openastronomy.org/members/
+openelis-global,OpenELIS Global,scored,DIGI-UW/OpenELIS-Global-2,2291,1561,583,796,ALL,4364,the organisation links to this repository,https://github.com/I-TECH-UW/OpenELIS-Global-2
+openmrs,OpenMRS,scored,openmrs/openmrs-core,761,294,162,90,ALL,6833,most PRs in 12 months among 8 usable repositories (1 skipped),https://github.com/openmrs
+openms-inc,OpenMS Inc,scored,OpenMS/OpenMS,1964,1551,384,647,ALL,6982,the organisation links to this repository,https://github.com/OpenMS/OpenMS
+openstreetmap,OpenStreetMap,scored,openstreetmap/id-tagging-schema,902,656,146,290,ALL,2092,most PRs in 12 months among 8 usable repositories (6 skipped),https://github.com/openstreetmap/
+opensuse-project,openSUSE Project,scored,openSUSE/mtui,612,582,23,196,ALL,743,most PRs in 12 months among 8 usable repositories (4 skipped),https://github.com/openSUSE
+openvino-toolkit,OpenVINO Toolkit,scored,openvinotoolkit/openvino,5610,3476,1375,1220,ALL,35771,most PRs in 12 months among 8 usable repositories (15 skipped),https://github.com/openvinotoolkit
+openwisp,OpenWISP,scored,openwisp/openwisp-utils,186,141,32,40,ALL,618,most PRs in 12 months among 8 usable repositories (1 skipped),https://github.com/openwisp
+oppia-foundation,Oppia Foundation,scored,oppia/oppia,1902,697,1005,183,ALL,14751,the organisation links to this repository,https://github.com/oppia/oppia
+osgeo-open-source-geospatial-foundation,OSGeo (Open Source Geospatial Foundation),umbrella,,,,,,,,listed in config/umbrellas.txt,https://github.com/OSGeo
+owasp-foundation,OWASP Foundation,umbrella,,,,,,,,listed in config/umbrellas.txt,https://github.com/owasp
+pecan-project,PEcAn Project,scored,pecanproject/pecan,446,323,57,82,ALL,2884,the organisation links to this repository,https://github.com/pecanproject/pecan
+pharo-consortium,Pharo Consortium,scored,pharo-project/pharo,902,767,89,245,ALL,12161,the organisation links to this repository,https://github.com/pharo-project/pharo
+postgresql,PostgreSQL,not_covered,,,,,,,,source link is not on GitHub,https://git.postgresql.org/gitweb/?p=postgresql.git;a=summary
+precice,preCICE,scored,precice/tutorials,222,179,28,27,ALL,670,most PRs in 12 months among 8 usable repositories (3 skipped),https://github.com/precice/
+processing-foundation,Processing Foundation,scored,processing/p5.js,657,444,147,117,ALL,4607,most PRs in 12 months among 8 usable repositories (11 skipped),https://github.com/processing/
+project-mesa,Project Mesa,scored,mesa/mesa,916,494,378,178,ALL,2557,the organisation links to this repository,https://github.com/projectmesa/mesa
+python-software-foundation,Python Software Foundation,umbrella,,,,,,,,listed in config/umbrellas.txt,https://python-gsoc.org/ideas.html
+qc-devs,QC-Devs,scored,theochem/grid,58,31,8,13,ALL,273,most PRs in 12 months among 8 usable repositories (2 skipped),https://github.com/theochem
+qemu,QEMU,not_covered,,,,,,,,source link is not on GitHub,https://gitlab.com/qemu-project/qemu
+qubes-os-f3,Qubes OS,scored,QubesOS/qubes-core-admin,239,174,22,92,ALL,996,most PRs in 12 months among 8 usable repositories (6 skipped),https://github.com/QubesOS/
+r-project-for-statistical-computing,R project for statistical computing,not_covered,,,,,,,,source link is not on GitHub,https://cran.r-project.org/
+rizin,Rizin,scored,rizinorg/rizin,1414,961,238,251,ALL,5595,most PRs in 12 months among 8 usable repositories (0 skipped),https://github.com/rizinorg
+rocketchat,rocket.chat,scored,RocketChat/Rocket.Chat,5219,2777,1004,954,ALL,25086,the organisation links to this repository,https://github.com/RocketChat/Rocket.Chat
+rtems-project,RTEMS Project,not_covered,,,,,,,,source link is not on GitHub,https://gitlab.rtems.org/rtems/
+ruby,Ruby,scored,ruby/ruby,4749,3797,472,1300,ALL,20246,most PRs in 12 months among 8 usable repositories (0 skipped),https://github.com/ruby
+sagemath,SageMath,not_covered,,,,,,,,source link is not on GitHub,https://git.sagemath.org/sage.git/
+scummvm,ScummVM,scored,scummvm/scummvm,1058,808,198,160,ALL,8128,most PRs in 12 months among 8 usable repositories (0 skipped),https://github.com/scummvm/
+st-jude-childrens-research-hospital-ai,St. Jude Children's Research Hospital,scored,stjude-rust-labs/sprocket,660,554,74,203,ALL,877,most PRs in 12 months among 8 usable repositories (3 skipped),https://github.com/stjude-rust-labs
+stdlib,stdlib,scored,stdlib-js/stdlib,7859,5938,727,1499,ALL,14093,the organisation links to this repository,https://github.com/stdlib-js/stdlib
+stear-group,Ste||ar group,scored,TheHPXProject/hpx,1190,1034,108,563,ALL,5525,the organisation links to this repository,https://github.com/STEllAR-GROUP/hpx
+stichting-su2,Stichting SU2,scored,su2code/SU2,299,178,73,71,ALL,1638,the organisation links to this repository,https://github.com/su2code/SU2
+submitty,Submitty,scored,Submitty/Submitty,792,437,236,103,ALL,9785,most PRs in 12 months among 8 usable repositories (6 skipped),https://github.com/Submitty
+sugar-labs,Sugar Labs,scored,sugarlabs/musicblocks,4251,2724,1200,1085,ALL,6966,most PRs in 12 months among 8 usable repositories (5 skipped),https://github.com/sugarlabs
+sw360,SW360,scored,eclipse-sw360/sw360,688,458,158,98,ALL,3035,the organisation links to this repository,https://github.com/eclipse-sw360/sw360
+swift,Swift,scored,swiftlang/swift,7348,5754,658,1818,ALL,72162,the organisation links to this repository,https://github.com/swiftlang/swift
+sympy,SymPy,scored,sympy/sympy,2026,696,788,344,ALL,16387,the organisation links to this repository,https://github.com/sympy/sympy
+synfig,Synfig,scored,synfig/synfig,141,72,19,22,ALL,2216,the organisation links to this repository,https://github.com/synfig/synfig
+tardis-rt-collaboration,TARDIS RT Collaboration,scored,tardis-sn/tardis,409,244,148,86,ALL,2926,most PRs in 12 months among 8 usable repositories (4 skipped),https://github.com/tardis-sn
+the-freebsd-project,The FreeBSD Project,not_covered,,,,,,,,source link is not on GitHub,https://cgit.freebsd.org/
+the-honeynet-project,The Honeynet Project,scored,honeynet/ochi,58,35,8,32,ALL,173,most PRs in 12 months among 8 usable repositories (11 skipped),https://github.com/honeynet
+the-jpf-team-hg,The JPF team,scored,javapathfinder/jpf-core,69,19,17,6,ALL,392,the organisation links to this repository,https://github.com/javapathfinder/jpf-core
+the-julia-language,The Julia Language,scored,JuliaLang/julia,3906,2799,555,1397,ALL,36908,the organisation links to this repository,https://github.com/JuliaLang/julia
+the-libreswan-project,The Libreswan Project,scored,libreswan/libreswan,161,80,44,16,ALL,507,the organisation links to this repository,https://github.com/libreswan/libreswan/
+the-linux-foundation,The Linux Foundation,umbrella,,,,,,,,listed in config/umbrellas.txt,https://github.com/LinuxFoundationGSoC/ProjectIdeas/wiki/Google-Summer-of-Code-2026#our-source-code-repositories
+the-mifos-initiative,The Mifos Initiative,scored,openmf/selfservice-plugin,119,108,8,66,ALL,230,most PRs in 12 months among 8 usable repositories (2 skipped),https://github.com/openmf
+the-netbsd-foundation,The NetBSD Foundation,quiet,NetBSD/src,27,0,14,0,ALL,86,most PRs in 12 months among 7 usable repositories (0 skipped),https://github.com/NetBSD
+the-ns-3-network-simulator-project,The ns-3 Network Simulator Project,not_covered,,,,,,,,source link is not on GitHub,https://gitlab.com/nsnam/ns-3-dev
+the-openroad-initiative,The OpenROAD Initiative,scored,The-OpenROAD-Project/OpenROAD,2818,2192,489,778,ALL,9307,the organisation links to this repository,https://github.com/The-OpenROAD-Project/OpenROAD
+the-p4-language-consortium,The P4 Language Consortium,scored,p4lang/p4c,442,350,32,184,ALL,4065,most PRs in 12 months among 8 usable repositories (6 skipped),https://github.com/p4lang
+the-rust-foundation,The Rust Foundation,scored,rust-lang/rust,12781,8698,2923,2550,ALL,101273,the organisation links to this repository,https://github.com/rust-lang/rust
+tiled,Tiled,scored,mapeditor/tiled,276,138,40,25,ALL,1518,the organisation links to this repository,https://github.com/mapeditor/tiled
+typelevel,Typelevel,scored,typelevel/vulcan,182,136,46,113,ALL,826,most PRs in 12 months among 8 usable repositories (0 skipped),https://github.com/typelevel
+uc-ospo,UC OSPO,too_few_prs,uccross/skyhookdm-pythonclient,0,0,0,0,ALL,4,most PRs in 12 months among 8 usable repositories (13 skipped); under 20 PRs in 12 months,https://github.com/uccross
+unikraft,Unikraft,scored,unikraft/kraftkit,219,153,52,27,ALL,2592,most PRs in 12 months among 8 usable repositories (10 skipped),https://github.com/unikraft/
+united-nations-office-of-information-communication-technology,United Nations Office of Information Communication Technology,quiet,OSeMOSYS/MUIO,36,0,13,0,ALL,38,the organisation links to this repository,https://github.com/OSeMOSYS/MUIO/
+uramaki-lab,Uramaki LAB,scored,ruxailab/RUXAILAB,903,477,409,138,ALL,1597,most PRs in 12 months among 8 usable repositories (5 skipped),https://github.com/ruxailab
+videolan,VideoLAN,not_covered,,,,,,,,source link is not on GitHub,https://code.videolan.org/videolan/
+wagtail,Wagtail,scored,wagtail/wagtail,774,262,400,55,ALL,8585,the organisation links to this repository,https://github.com/wagtail/wagtail
+webpack,webpack,scored,webpack/webpack,2764,2294,450,1374,ALL,11066,most PRs in 12 months among 8 usable repositories (8 skipped),https://github.com/webpack
+wikimedia-foundation-nd,Wikimedia Foundation,not_covered,,,,,,,,source link is not on GitHub,https://gerrit.wikimedia.org/r/
+zulip,Zulip,scored,zulip/zulip,3491,1938,1033,349,ALL,30092,the organisation links to this repository,https://github.com/zulip/zulip

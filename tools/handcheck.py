@@ -75,7 +75,7 @@ def commenters_page(db: sqlite3.Connection, top: int = 50) -> str:
                     types[who["login"]] = who.get("__typename") or ""
     parts = [STYLE, "<title>Hand check: commenters</title><h1>Hand check: the 50 most frequent commenters</h1>",
              "<p class=note>For each account, check that the rules have it right. A bot listed as a person would be counted as a human reply. "
-             "Tell Claude any that are wrong and they are added to the known list in <code>mergeseason/rules.py</code>. "
+             "Any that are wrong are added to the known list in <code>mergeseason/rules.py</code>, and the outcomes are re-judged. "
              "Counts come from the first comments and reviews of each pull request read in detail.</p>",
              "<table><tr><th>#</th><th>Account</th><th>Comments</th><th>GitHub says</th><th>The rules say</th><th>Correct?</th></tr>"]
     for i, (login, n) in enumerate(counts.most_common(top), 1):

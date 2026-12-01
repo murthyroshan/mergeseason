@@ -81,9 +81,15 @@ def shard(names: list[str], spec: str) -> list[str]:
     return names[k - 1::n]
 
 
+def picks_file(year: int) -> Path:
+    """The picks to use: the reviewed, committed copy in config/ if there is one, else the picker's own output in data/."""
+    reviewed = CONFIG / f"picks_{year}.csv"
+    return reviewed if reviewed.exists() else DATA / f"picks_{year}.csv"
+
+
 def scored_picks(year: int) -> dict[str, str]:
     """Repository -> organisation slug, for the scored picks after overrides."""
-    with open(DATA / f"picks_{year}.csv", encoding="utf-8", newline="") as fh:
+    with open(picks_file(year), encoding="utf-8", newline="") as fh:
         rows = picker.apply_overrides(list(csv.DictReader(fh)), CONFIG / "overrides.csv")
     return {r["repo"]: r["slug"] for r in rows if r["status"] in ("scored", "override") and r["repo"]}
 
@@ -91,11 +97,11 @@ def scored_picks(year: int) -> dict[str, str]:
 def collect_or_report(args) -> None:
     periods = json.loads((CONFIG / "periods.json").read_text(encoding="utf-8"))
     db = store.connect(DATA / "mergeseason.db")
-    picks = scored_picks(args.year) if (DATA / f"picks_{args.year}.csv").exists() else {}
+    picks = scored_picks(args.year) if picks_file(args.year).exists() else {}
     by_lower = {name.lower(): name for name in picks}
 
     if args.command == "export":
-        with open(DATA / f"picks_{args.year}.csv", encoding="utf-8", newline="") as fh:
+        with open(picks_file(args.year), encoding="utf-8", newline="") as fh:
             rows = picker.apply_overrides(list(csv.DictReader(fh)), CONFIG / "overrides.csv")
         entries, evidence = export.build(db, rows, gsoc.fetch_orgs(args.year, DATA), periods)
         out = ROOT / "site" / "data"
