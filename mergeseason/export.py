@@ -15,9 +15,9 @@ import json
 import sqlite3
 from pathlib import Path
 
-from . import findings, outcomes, rules, store
+from . import extras, findings, outcomes, rules, store
 
-SCHEMA = 1
+SCHEMA = 1            # fields are only ever added (`about`, `gsoc`, `facts`, `by_year` came with design spec section 7)
 PERIOD_KEYS = ("all", "in", "out")
 # What the page says for an organisation with no figures (R6, R8, R10 and section 2).
 NOTES = {
@@ -75,14 +75,23 @@ def numbers(rows: list[sqlite3.Row]) -> dict:
     return {k: sorted(v) for k, v in by.items() if v}
 
 
-def build(db: sqlite3.Connection, picks: list[dict], gsoc_orgs: list[dict], periods: dict) -> tuple[list[dict], dict[str, dict]]:
-    """Return (the organisation entries, the evidence for each scored organisation)."""
+def build(db: sqlite3.Connection, picks: list[dict], gsoc_orgs: list[dict], periods: dict,
+          extra: dict | None = None) -> tuple[list[dict], dict[str, dict]]:
+    """Return (the organisation entries, the evidence for each scored organisation).
+
+    `extra` carries what was read from outside our own data: {"archive": extras.load_archive(...),
+    "contributing": {repository in lower case: link}}. Without it those facts are simply absent.
+    """
     info = {o["slug"]: o for o in gsoc_orgs}
+    extra = extra or {}
     entries, evidence = [], {}
     for pick in sorted(picks, key=lambda p: p["name"].lower()):          # alphabetical, and never by any rate (R7)
         org = info.get(pick["slug"], {})
         entry = {"slug": pick["slug"], "name": pick["name"], "tech": tags(org), "repo": pick.get("repo") or None,
                  "status": _PICK_STATUS.get(pick["status"], "not_available"), "pr_policy": None, "partial_history": False}
+        if entry["status"] != "removed":                  # an organisation removed at its own request keeps only its name (R10)
+            entry["about"] = extras.org_facts(org)
+            entry["gsoc"] = extras.history(extra.get("archive") or {}, pick["slug"])
         if pick["status"] not in ("scored", "override"):
             entry["repo"] = entry["repo"] if entry["status"] in ("quiet", "too_few", "mirror") else None
             entry["note"] = NOTES[entry["status"]]
@@ -113,6 +122,11 @@ def build(db: sqlite3.Connection, picks: list[dict], gsoc_orgs: list[dict], peri
         sets = {"all": rows, "in": inside, "out": [r for r in rows if r["number"] not in inside_numbers]}
         entry["status"] = "scored"
         entry["periods"] = {key: group(sets[key]) for key in PERIOD_KEYS}
+        # Each accepted year's application period on its own, so one year can be read next to the other.
+        entry["by_year"] = {str(y): group([r for r in inside if rules.period_year(rules.parse_time(r["opened"]), periods) == y])
+                            for y in sorted(years) if str(y) in periods}
+        entry["facts"] = {**extras.repo_facts(db, repo, periods, years),
+                          "contributing": (extra.get("contributing") or {}).get(repo["full_name"].lower())}
         entries.append(entry)
         evidence[pick["slug"]] = {"repo": repo["full_name"], **{key: numbers(sets[key]) for key in PERIOD_KEYS}}
     return entries, evidence
@@ -148,7 +162,7 @@ def collection_counts(db: sqlite3.Connection, entries: list[dict]) -> dict:
         "repositories_finished": one("SELECT COUNT(*) FROM repos WHERE p2_done = 1 AND complete = 1"),
         "pull_requests_in_history": one(f"SELECT COUNT(*) FROM prs WHERE {done}"),
         "first_prs_judged": one(f"SELECT COUNT(*) FROM prs WHERE {first} AND outcome30 IS NOT NULL"),
-        "deleted_accounts": one(f"SELECT COUNT(*) FROM prs WHERE {done} AND author_kind = 'unknown'"),
+        "deleted_accounts": one(f"SELECT COUNT(*) FROM prs WHERE {done} AND author_kind = 'unknown' AND COALESCE(state_now, '') != 'GONE'"),
         "bot_pull_requests": one(f"SELECT COUNT(*) FROM prs WHERE {done} AND author_kind = 'bot'"),
         "drafts_never_ready": one(f"SELECT COUNT(*) FROM prs WHERE {first} AND began_draft = 1 AND ready_at IS NULL"),
         "closer_not_known": one(f"SELECT COUNT(*) FROM prs WHERE {first} AND outcome30 = 'closed_unknown'"),

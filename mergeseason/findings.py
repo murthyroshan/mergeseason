@@ -191,6 +191,60 @@ def monthly(db: sqlite3.Connection) -> list[dict]:
     return [{"month": m, "first_prs": n, "merged": k} for m, n, k in rows]
 
 
+SIZES = ((10, "1 to 10 lines"), (50, "11 to 50 lines"), (200, "51 to 200 lines"), (1000, "201 to 1,000 lines"), (None, "More than 1,000 lines"))
+WAITS = ((24, "Within a day"), (168, "Within a week"), (None, "After more than a week"))
+NO_REPLY = "No reply from another person"
+
+
+def size_group(lines: int | None) -> str | None:
+    if lines is None:
+        return None
+    return next(label for top, label in SIZES if top is None or lines <= top)
+
+
+def wait_group(row: sqlite3.Row) -> str | None:
+    """How long the first reply from another person took, counted from when the PR was ready for review."""
+    if row["reply7_any"] is None:
+        return None                                   # a draft never marked ready has no clock to read (R4)
+    if not row["first_reply_at"]:
+        return NO_REPLY
+    hours = (rules.parse_time(row["first_reply_at"]) - rules.parse_time(row["ready_at"] or row["opened"])).total_seconds() / 3600
+    return next(label for top, label in WAITS if top is None or hours <= top)
+
+
+def in_common(db: sqlite3.Connection) -> dict:
+    """First PRs grouped by size and by how fast a reply came, with the share merged in each group.
+
+    The rate shown is the average of repositories that have MIN_FOR_RATE or more
+    first PRs in that group, each counted equally, so the busiest repositories do
+    not decide it. This describes what happened; it does not show cause.
+    """
+    rows = db.execute("""SELECT p.repo_id, p.outcome30, p.additions + p.deletions AS lines, p.first_reply_at, p.ready_at, p.opened, p.reply7_any
+                         FROM prs p JOIN repos r ON r.id = p.repo_id
+                         WHERE r.p2_done = 1 AND r.complete = 1 AND p.is_first = 1 AND p.author_kind = 'person'
+                           AND p.outcome30 IS NOT NULL AND p.opened >= r.p2_window_start AND COALESCE(p.state_now, '') != 'GONE'""").fetchall()
+
+    def grouped(pick, labels: list[str]) -> list[dict]:
+        per: dict = {}
+        for r in rows:
+            label = pick(r)
+            if label is None:
+                continue
+            cell = per.setdefault(label, {}).setdefault(r["repo_id"], [0, 0])
+            cell[0] += r["outcome30"] == "merged"
+            cell[1] += 1
+        out = []
+        for label in labels:
+            cells = list(per.get(label, {}).values())
+            rates = [k / n for k, n in cells if n >= MIN_FOR_RATE]
+            out.append({"label": label, "first_prs": sum(n for _, n in cells), "merged": sum(k for k, _ in cells),
+                        "repositories": len(rates), "mean_rate": round(sum(rates) / len(rates), 4) if rates else None})
+        return out
+
+    return {"size": grouped(lambda r: size_group(r["lines"]), [label for _, label in SIZES]),
+            "reply": grouped(wait_group, [label for _, label in WAITS] + [NO_REPLY])}
+
+
 def build(db: sqlite3.Connection, periods: dict) -> dict:
     first = repo_tables(db, periods, first=True)
     returning = repo_tables(db, periods, first=False)
@@ -200,5 +254,6 @@ def build(db: sqlite3.Connection, periods: dict) -> dict:
         "established_contributors": compare(returning),
         "drop_compared": drop_compared(first, returning),
         "by_month": monthly(db),
+        "in_common": in_common(db),
         "per_repository": first,
     }

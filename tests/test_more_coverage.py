@@ -113,12 +113,12 @@ def test_merged_by_day_30_is_yes_no_or_too_young_to_say(tmp_path):
         (2, "2026-01-01T00:00:00Z", "2026-02-15T00:00:00Z", "2026-06-01T00:00:00Z"),   # merged on day 45: not by day 30
         (3, "2026-01-01T00:00:00Z", None, "2026-06-01T00:00:00Z"),                       # never merged
         (4, "2026-05-20T00:00:00Z", None, "2026-06-01T00:00:00Z"),                       # only 12 days old when read
-        (5, "2026-05-20T00:00:00Z", "2026-05-25T00:00:00Z", "2026-06-01T00:00:00Z"),   # young, but already merged
+        (5, "2026-05-20T00:00:00Z", "2026-05-25T00:00:00Z", "2026-06-01T00:00:00Z"),   # young and already merged: still too young, or recent weeks would look all-merged
     ]
     for number, opened, merged, seen in rows:
         db.execute("INSERT INTO prs (repo_id, number, opened, merged_at, seen_at) VALUES (1, ?, ?, ?, ?)", (number, opened, merged, seen))
     store.set_merged30(db, 1)
-    assert dict(db.execute("SELECT number, merged30 FROM prs")) == {1: 1, 2: 0, 3: 0, 4: None, 5: 1}
+    assert dict(db.execute("SELECT number, merged30 FROM prs")) == {1: 1, 2: 0, 3: 0, 4: None, 5: None}
 
 
 # --- less common paths of the collector -----------------------------------------------
@@ -387,3 +387,107 @@ def test_the_reviewed_picks_in_config_are_used_before_the_pickers_own_output(tmp
     assert cli.scored_picks(2026) == {"acme/raw": "a"}
     (tmp_path / "config" / "picks_2026.csv").write_text("slug,name,status,repo,reason\na,A,scored,acme/reviewed,x\n", encoding="utf-8")
     assert cli.scored_picks(2026) == {"acme/reviewed": "a"}
+
+
+def test_rejudging_rebuilds_the_project_members_and_drops_one_found_to_be_a_bot(tmp_path, monkeypatch):
+    from mergeseason import rules
+
+    class CarolMergesAndReplies(PretendGitHub):
+        MERGER = "carol"
+        DETAIL = {**PretendGitHub.DETAIL, 3: dict(replies=[comment("2026-03-04T00:00:00Z", "carol", "CONTRIBUTOR")])}
+
+    db, repo, _ = run_collection(tmp_path, CarolMergesAndReplies())
+    assert db.execute("SELECT COUNT(*) FROM maintainers").fetchone()[0] == 1
+    assert db.execute("SELECT outcome30, reply7_member FROM prs WHERE number = 3").fetchone()[:] == ("open_reply", 1)
+    # Re-judging with unchanged rules rebuilds the same list and changes nothing.
+    assert collect.Rejudger(db, b"k" * 32, log=lambda *_: None).run()["changed"] == 0
+    assert db.execute("SELECT COUNT(*) FROM maintainers").fetchone()[0] == 1
+    # carol turns out to be a merge bot running as an ordinary account.
+    monkeypatch.setattr(rules, "KNOWN_BOTS", rules.KNOWN_BOTS | {"carol"})
+    collect.Rejudger(db, b"k" * 32, log=lambda *_: None).run()
+    assert db.execute("SELECT COUNT(*) FROM maintainers").fetchone()[0] == 0
+    assert db.execute("SELECT outcome30, reply7_any, reply7_member FROM prs WHERE number = 3").fetchone()[:] == ("open_no_reply", 0, 0)
+
+
+def test_a_pr_closed_with_no_closed_event_is_closed_by_an_unknown_account_not_open(tmp_path):
+    # GitHub recorded that bob's PR was closed two hours after it was opened, but its timeline has no "closed" event.
+    class NoCloseEvent(PretendGitHub):
+        def query(self, text, retries=None):
+            answer = super().query(text)
+            pr = answer["repository"].get("p3")
+            if pr:
+                pr.update(state="CLOSED", closedAt="2026-03-01T02:00:00Z")
+                pr["events"]["nodes"] = []
+            return answer
+
+    db, repo, _ = run_collection(tmp_path, NoCloseEvent())
+    assert db.execute("SELECT outcome30, closed_by FROM prs WHERE number = 3").fetchone()[:] == ("closed_unknown", "unknown")
+    # A close that does have its event is unaffected: alice closed her own PR.
+    assert db.execute("SELECT outcome30, closed_by FROM prs WHERE number = 2").fetchone()[:] == ("closed_author", "author")
+
+
+def test_a_history_cut_short_by_an_old_limit_is_finished_when_the_limit_is_raised(tmp_path, monkeypatch):
+    monkeypatch.setattr(collect, "MAX_HISTORY_PAGES", 1)
+    db, repo, after = run_collection(tmp_path, PretendGitHub())
+    assert after["partial_history"] == 1 and db.execute("SELECT COUNT(*) FROM prs").fetchone()[0] == 2
+    assert db.execute("SELECT is_first FROM prs WHERE number = 4").fetchone()[0] == 1          # wrongly "first" for now
+    monkeypatch.setattr(collect, "MAX_HISTORY_PAGES", 6000)
+    run = collector(db, PretendGitHub())
+    again = run.history("org/repo")
+    run.detail("org/repo")
+    assert again["partial_history"] == 0 and again["complete"] == 1
+    assert db.execute("SELECT COUNT(*) FROM prs").fetchone()[0] == 5
+    # With the whole history read, alice's earlier PR is found, so her later one is no longer "first".
+    assert sorted(r[0] for r in db.execute("SELECT number FROM prs WHERE is_first = 1")) == [2, 3]
+    assert db.execute("SELECT outcome30 FROM prs WHERE number = 2").fetchone()[0] == "closed_author"
+
+
+def test_a_pull_request_github_has_since_deleted_is_dropped_from_every_figure(tmp_path):
+    db, repo, _ = run_collection(tmp_path, PretendGitHub())
+    assert db.execute("SELECT is_first, outcome30 FROM prs WHERE number = 3").fetchone()[:] == (1, "open_reply")
+
+    class BobsPrDeleted(PretendGitHub):                       # GitHub removed pull request 3, as it does with spam
+        PRS = [p for p in PretendGitHub.PRS if p[0] != 3]
+
+    run = collector(db, BobsPrDeleted())
+    after = run.history("org/repo")
+    run.detail("org/repo")
+    assert after["pr_total"] == 4 and after["complete"] == 1      # our count matches GitHub's again (R9)
+    row = db.execute("SELECT state_now, is_first, outcome30, author_kind FROM prs WHERE number = 3").fetchone()
+    assert tuple(row) == ("GONE", 0, None, "unknown")
+    groups = report.first_pr_groups(db, after, PERIODS, {2026})
+    assert [r["number"] for r in groups["Whole window"]] == [2]
+    # Re-judging from the stored pages does not bring it back.
+    collect.Rejudger(db, b"k" * 32, log=lambda *_: None).run()
+    assert db.execute("SELECT state_now, outcome30 FROM prs WHERE number = 3").fetchone()[:] == ("GONE", None)
+    assert export.collection_counts(db, [])["no_longer_exist"] == 1
+
+
+def test_a_pull_request_deleted_far_back_is_found_by_reading_on_until_the_count_is_explained(tmp_path):
+    db, repo, _ = run_collection(tmp_path, PretendGitHub())
+
+    class OldOneDeleted(PretendGitHub):                       # PR 2 is on the second page of history
+        PRS = [p for p in PretendGitHub.PRS if p[0] != 2]
+
+    github = OldOneDeleted()
+    after = collector(db, github).history("org/repo")
+    assert after["complete"] == 1
+    assert db.execute("SELECT state_now FROM prs WHERE number = 2").fetchone()[0] == "GONE"
+    assert db.execute("SELECT COUNT(*) FROM prs WHERE COALESCE(state_now, '') != 'GONE'").fetchone()[0] == 4
+
+
+def test_a_pull_request_opened_while_a_top_up_is_running_is_still_counted(tmp_path):
+    db, repo, _ = run_collection(tmp_path, PretendGitHub())
+
+    class Busy(PretendGitHub):                                # a repository that gains a PR every few minutes
+        def query(self, text, retries=None):
+            answer = super().query(text, retries)
+            if self.calls == 1:                               # PR 6 is opened just after the newest page was read
+                self.PRS = [(6, "2026-11-29T00:00:00Z", "dave")] + list(PretendGitHub.PRS)
+                self.DETAIL = {**PretendGitHub.DETAIL, 6: dict()}
+            return answer
+
+    after = collector(db, Busy()).history("org/repo")
+    assert after["pr_total"] == 6 and after["complete"] == 1      # the count still matches GitHub's (R9)
+    assert db.execute("SELECT COUNT(*) FROM prs WHERE number = 6").fetchone()[0] == 1
+

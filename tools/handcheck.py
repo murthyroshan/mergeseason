@@ -77,10 +77,15 @@ def commenters_page(db: sqlite3.Connection, top: int = 50) -> str:
              "<p class=note>For each account, check that the rules have it right. A bot listed as a person would be counted as a human reply. "
              "Any that are wrong are added to the known list in <code>mergeseason/rules.py</code>, and the outcomes are re-judged. "
              "Counts come from the first comments and reviews of each pull request read in detail.</p>",
+             "<p class=note><b>Reading the two columns.</b> GitHub says <i>Bot</i> only for apps. Many bots are ordinary accounts, which GitHub calls <i>User</i>, "
+             "so <i>User</i> next to <i>bot</i> is expected and is what the rules are for. Rows where the rules say <i>bot</i> need no check. "
+             "Check only the rows where the rules say <i>person</i>.</p>",
              "<table><tr><th>#</th><th>Account</th><th>Comments</th><th>GitHub says</th><th>The rules say</th><th>Correct?</th></tr>"]
     for i, (login, n) in enumerate(counts.most_common(top), 1):
         kind = rules.author_kind(login, types[login])
-        parts.append(f"<tr><td>{i}</td><td><a href='https://github.com/{html.escape(login)}' target=_blank rel=noopener>{html.escape(login)}</a></td>"
+        # A GitHub App ("Bot") has no profile page; its page is under /apps/.
+        url = f"https://github.com/{'apps/' if types[login] == 'Bot' else ''}{html.escape(login)}"
+        parts.append(f"<tr><td>{i}</td><td><a href='{url}' target=_blank rel=noopener>{html.escape(login)}</a></td>"
                      f"<td>{n:,}</td><td>{html.escape(types[login])}</td><td class='{'bot' if kind == 'bot' else ''}'>{kind}</td><td>&#9744;</td></tr>")
     parts.append("</table>")
     return "\n".join(parts)

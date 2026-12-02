@@ -5,30 +5,36 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="robots" content="noindex">
+<meta name="description" content="What happened to first pull requests in Google Summer of Code organisations, and whether it differed during the application period.">
 <title>MergeSeason</title>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<header class="site">
+  <div class="bar">
+    <a class="brand" href="index.html"><i aria-hidden="true"></i>MergeSeason</a>
+    <nav aria-label="Pages">
+      <a href="index.html" aria-current="page">Organisations</a>
+      <a href="findings.html">Findings</a>
+      <a href="method.html">How this is measured</a>
+      <a href="maintainers.html">For maintainers</a>
+    </nav>
+  </div>
+</header>
+<p class="preview" id="banner"><strong>Preview, not published.</strong> Collection is still running and the hand checks have not been done. Figures will change.</p>
+
 <div class="wrap">
-  <p class="mock" id="banner"><strong>Preview, not published.</strong> Collection is still running and the hand checks have not been done. Figures will change.</p>
-
-  <header>
-    <h1>MergeSeason</h1>
-    <p class="lede">What happened to first pull requests in Google Summer of Code organisations, and whether it differed during the application period.</p>
-    <p class="fine">Not affiliated with Google or Google Summer of Code. Last updated: <span id="updated">loading</span>.</p>
-  </header>
-
-  <nav aria-label="Pages">
-    <a href="index.html" aria-current="page">Organisations</a>
-    <a href="findings.html">Findings</a>
-    <a href="method.html">How this is measured</a>
-    <a href="maintainers.html">For maintainers</a>
-  </nav>
+  <section class="hero">
+    <p class="eyebrow">Google Summer of Code · first pull requests</p>
+    <h1>What happens to a first pull request?</h1>
+    <p class="lede">We looked at every person's first pull request in Google Summer of Code organisations and recorded where it stood 30 days later: merged, closed, or still waiting.</p>
+    <p class="fine">Not affiliated with Google or Google Summer of Code. Updated <span id="updated">recently</span>.</p>
+  </section>
 
   <main>
     <section aria-labelledby="h-read">
-      <h2 id="h-read">Read this first</h2>
+      <h2 id="h-read">Before you read the numbers</h2>
       <ul class="read">
         <li><strong>These are past results, not your chances.</strong> Each figure counts what happened to other people's first pull requests, including staff joining a project and people who talked to the maintainers first.</li>
         <li><strong>A higher figure is not a reason to apply.</strong> Organisations choose contributors for their proposal, their fit and how they work with mentors.</li>
@@ -37,49 +43,70 @@
     </section>
 
     <section aria-labelledby="h-find">
-      <h2 id="h-find">Findings so far</h2>
-      <div class="finding" id="finding"><div class="stat"><b>Loading</b><span>the comparison is being read</span></div></div>
+      <h2 id="h-find">What we found so far</h2>
+      <p class="sub">The application period is the weeks between Google announcing the organisations and the proposal deadline, when most applicants send their first pull request.</p>
+      <div class="finding" id="finding"><div class="stat"><b>…</b><span>the comparison is being read</span></div></div>
       <p class="fine" id="finding-note"></p>
-      <p class="fine"><a href="findings.html">The checks on this comparison, and the figures month by month</a></p>
+      <p class="fine"><a href="findings.html">See the full comparison and the checks on it</a></p>
     </section>
 
     <section aria-labelledby="h-orgs">
-      <h2 id="h-orgs">Organisations</h2>
+      <h2 id="h-orgs">Look up an organisation</h2>
+      <p class="sub">In alphabetical order. The list cannot be sorted by any figure, because this is not a ranking.</p>
       <div class="controls">
-        <div><label for="q">Find an organisation or technology</label><input id="q" type="search" placeholder="e.g. python, rust, Qubes" autocomplete="off"></div>
-        <div><label for="period">Show first pull requests opened</label>
-          <select id="period">
-            <option value="all">In the last 24 months</option>
-            <option value="in">In the application period</option>
-            <option value="out">Outside the application period</option>
-          </select></div>
+        <div><label for="q">Search by organisation or technology</label><input id="q" type="search" placeholder="For example: python, rust, Django" autocomplete="off"></div>
+        <div><label for="cat">Category</label><select id="cat"><option value="">Any category</option></select></div>
+        <fieldset>
+          <legend>First pull requests opened</legend>
+          <div class="seg">
+            <label><input type="radio" name="period" value="all" checked><span>Last 24 months</span></label>
+            <label><input type="radio" name="period" value="in"><span>In the application period</span></label>
+            <label><input type="radio" name="period" value="out"><span>Outside it</span></label>
+          </div>
+        </fieldset>
       </div>
+      <label class="check"><input type="checkbox" id="withfig" checked> Only organisations with figures</label>
+
+      <details class="help">
+        <summary>What do these columns mean?</summary>
+        <dl>
+          <div><dt>First pull request</dt><dd>The first pull request a person ever opened in that repository.</dd></div>
+          <div><dt>Merged within 30 days</dt><dd>How many of those were merged by day 30. One merged on day 45 counts as not merged yet.</dd></div>
+          <div><dt>Project replied within 7 days</dt><dd>How many got a comment or review from someone in the project within a week.</dd></div>
+          <div><dt>All figures</dt><dd>Opens the organisation's official links, how often it has been in GSoC, how large merged first pull requests are, how long a reply takes, and every outcome with the pull requests behind it.</dd></div>
+          <div><dt>What a merge is not</dt><dd>A merged pull request is not a place in GSoC. Organisations choose on the proposal and on how you work with them, and these figures say nothing about that.</dd></div>
+          <div><dt>Percentages</dt><dd>Shown only when there are 10 or more first pull requests. Below that, you see the counts.</dd></div>
+        </dl>
+      </details>
+
       <p class="fine" id="count" role="status" aria-live="polite"></p>
 
       <div class="tablewrap" tabindex="0" role="region" aria-labelledby="cap">
-        <table>
-          <caption id="cap">First pull requests, <span id="cap-period">opened in the last 24 months</span>. Listed alphabetically. A first pull request is the first one a person ever opened in that repository. Each is judged 30 days after it was opened. The application period runs from the day Google announced the accepted organisations to the proposal deadline, in each year the organisation was accepted.</caption>
+        <table class="cards">
+          <caption id="cap">First pull requests, <span id="cap-period">opened in the last 24 months</span>. "All figures" shows every outcome and the pull requests behind each count.</caption>
           <thead><tr>
             <th scope="col">Organisation and repository</th>
             <th scope="col">First pull requests</th>
-            <th scope="col">Merged by day 30</th>
-            <th scope="col">Reply from the project within 7 days</th>
-            <th scope="col">Open at day 30 with no reply from a person</th>
-            <th scope="col">Notes</th>
-            <th scope="col">More</th>
+            <th scope="col">Merged within 30 days</th>
+            <th scope="col">Project replied within 7 days</th>
+            <th scope="col"><span class="sr">More</span></th>
           </tr></thead>
-          <tbody id="rows"><tr><td colspan="7">Loading the figures.</td></tr></tbody>
+          <tbody id="rows"><tr><td colspan="5">Loading the figures.</td></tr></tbody>
         </table>
       </div>
+      <button type="button" class="more" id="more" hidden>Show more</button>
     </section>
   </main>
 
   <footer>
-    <p>Looking for a specific issue to start on? MergeSeason does not list issues. Tools such as git-into-gsoc check whether an issue is already taken.</p>
-    <p>Before you open a pull request: read the organisation's contributing guide and AI policy, say hello in its chat or mailing list, and comment on the issue first. Many maintainers are volunteers.</p>
-    <p>"All figures" lists every outcome and the pull request numbers behind each count. Each number links to a public GitHub page, which shows who opened it. Our own files contain no usernames.</p>
-    <p>Maintainer, and a figure looks wrong? See <a href="maintainers.html">For maintainers</a> for corrections and removal. Every rule is on <a href="method.html">How this is measured</a>.</p>
-    <p>The figures are also available as <a href="data/orgs.csv">a CSV file</a> and <a href="data/orgs.json">a JSON file</a>.</p>
+    <div>
+      <p><strong>Before you open a pull request:</strong> read the organisation's contributing guide and AI policy, say hello in its chat or mailing list, and comment on the issue first. Many maintainers are volunteers.</p>
+      <p>Looking for a specific issue to start on? MergeSeason does not list issues. Tools such as git-into-gsoc check whether an issue is already taken.</p>
+    </div>
+    <div>
+      <p>Each pull request number links to a public GitHub page, which shows who opened it. Our own files contain no usernames.</p>
+      <p>Maintainer, and a figure looks wrong? See <a href="maintainers.html">For maintainers</a>. Every rule is on <a href="method.html">How this is measured</a>. The figures are also available as <a href="data/orgs.csv">CSV</a> and <a href="data/orgs.json">JSON</a>.</p>
+    </div>
   </footer>
 </div>
 <script src="app.js"></script>

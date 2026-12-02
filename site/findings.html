@@ -5,67 +5,92 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="robots" content="noindex">
+<meta name="description" content="MergeSeason findings: were first pull requests merged less often during the application period?">
 <title>Findings · MergeSeason</title>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<header class="site">
+  <div class="bar">
+    <a class="brand" href="index.html"><i aria-hidden="true"></i>MergeSeason</a>
+    <nav aria-label="Pages">
+      <a href="index.html">Organisations</a>
+      <a href="findings.html" aria-current="page">Findings</a>
+      <a href="method.html">How this is measured</a>
+      <a href="maintainers.html">For maintainers</a>
+    </nav>
+  </div>
+</header>
+<p class="preview"><strong>Preview, not published.</strong> Collection is still running and the hand checks have not been done. Figures will change.</p>
+
 <div class="wrap prose wide">
-  <p class="mock"><strong>Preview, not published.</strong> Collection is still running and the hand checks have not been done. Figures will change.</p>
-
-  <header>
+  <section class="hero">
+    <p class="eyebrow">The comparison</p>
     <h1>Findings</h1>
-    <p class="lede">Were first pull requests opened in the application period merged less often than those opened in the rest of the 24 months? The comparison, the checks on it, and the figures month by month.</p>
-    <p class="fine">Last updated: <span id="updated">loading</span>.</p>
-  </header>
-
-  <nav aria-label="Pages">
-    <a href="index.html">Organisations</a>
-    <a href="findings.html" aria-current="page">Findings</a>
-    <a href="method.html">How this is measured</a>
-    <a href="maintainers.html">For maintainers</a>
-  </nav>
+    <p class="lede">Were first pull requests merged less often when they were opened in the application period?</p>
+    <p class="fine">Updated <span id="updated">recently</span>.</p>
+  </section>
 
   <main>
     <section aria-labelledby="g-head">
-      <h2 id="g-head">The comparison</h2>
-      <div class="finding" id="cards"><div class="stat"><b>Loading</b><span>the comparison is being read</span></div></div>
-      <p id="sentence"></p>
-      <ul class="read">
-        <li><strong>This does not show why.</strong> More pull requests arrive in the period, from a different mix of people, often for different kinds of change. The data cannot separate these from maintainers' time.</li>
-        <li><strong>It is not anyone's chances.</strong> The figures describe past pull requests from other people.</li>
-        <li><strong>Two seasons, one repository per organisation.</strong> The 2025 and 2026 application periods only.</li>
-      </ul>
+      <h2 id="g-head">The short answer</h2>
+      <p id="sentence">Loading.</p>
+      <div class="finding" id="cards"></div>
+      <p class="fine">This does not show why, and it is not anyone's chances. It covers two seasons, 2025 and 2026, and one repository per organisation.</p>
+    </section>
+
+    <section aria-labelledby="g-more">
+      <h2 id="g-more">Did first pull requests drop more than everyone else's?</h2>
+      <p id="drop">Loading.</p>
     </section>
 
     <section aria-labelledby="g-checks">
-      <h2 id="g-checks">Checks on the comparison</h2>
-      <p>The comparison is made inside each repository first and then combined, so that one busy repository cannot decide the answer. Three checks follow from that.</p>
+      <h2 id="g-checks">Does one repository decide the result?</h2>
+      <p>The comparison is made inside each repository first, then combined. An odds ratio below 1 means "merged less often in the period".</p>
       <div class="tablewrap"><table class="plain">
         <thead><tr><th scope="col">Check</th><th scope="col">First pull requests</th><th scope="col">Established contributors</th></tr></thead>
         <tbody id="checks"><tr><td colspan="3">Loading.</td></tr></tbody>
       </table></div>
-      <h3 id="g-more">Did first pull requests drop more?</h3>
-      <p id="drop">Loading.</p>
-      <p class="fine">An odds ratio below 1 means "merged less often in the period". The p-value is from a Mantel-Haenszel test across repositories. Established contributors are people whose first pull request in that repository was opened at least 180 days earlier; they are the comparison group.</p>
+    </section>
+
+    <section aria-labelledby="g-common">
+      <h2 id="g-common">What did the merged ones have in common?</h2>
+      <p>Two things stand out across repositories: smaller first pull requests were merged more often, and those that waited more than a week for a reply were merged far less often.</p>
+      <div class="tablewrap"><table class="plain months">
+        <thead><tr><th scope="col">Lines changed</th><th scope="col">First pull requests</th><th scope="col">Merged within 30 days</th><th scope="col"><span class="sr">Share merged, as a bar</span></th></tr></thead>
+        <tbody id="bysize"><tr><td colspan="4">Loading.</td></tr></tbody>
+      </table></div>
+      <div class="tablewrap"><table class="plain months">
+        <thead><tr><th scope="col">First reply from another person</th><th scope="col">First pull requests</th><th scope="col">Merged within 30 days</th><th scope="col"><span class="sr">Share merged, as a bar</span></th></tr></thead>
+        <tbody id="byreply"><tr><td colspan="4">Loading.</td></tr></tbody>
+      </table></div>
+      <p class="fine">Each share is the average of the repositories with 10 or more first pull requests in that row, counted equally. This describes what happened. It does not show that a smaller pull request causes a merge: small changes are also simpler to review, and a merge is itself a kind of reply.</p>
     </section>
 
     <section aria-labelledby="g-month">
       <h2 id="g-month">Month by month</h2>
-      <p>First pull requests opened in each month, across every repository collected, and the share merged within 30 days. Months that overlap an application period are marked. This view adds every repository together, so the busiest ones weigh most: it shows the shape over time and is not the comparison above.</p>
-      <div class="tablewrap"><table class="plain months">
-        <thead><tr><th scope="col">Month</th><th scope="col">First pull requests</th><th scope="col">Merged by day 30</th><th scope="col"><span class="sr">Share merged, as a bar</span></th></tr></thead>
-        <tbody id="months"><tr><td colspan="4">Loading.</td></tr></tbody>
-      </table></div>
+      <p>The share of first pull requests merged within 30 days, by the month they were opened. Months in an application period are marked in amber.</p>
+      <details class="help">
+        <summary>Show all 24 months</summary>
+        <div class="tablewrap"><table class="plain months">
+          <thead><tr><th scope="col">Month</th><th scope="col">First pull requests</th><th scope="col">Merged within 30 days</th><th scope="col"><span class="sr">Share merged, as a bar</span></th></tr></thead>
+          <tbody id="months"><tr><td colspan="4">Loading.</td></tr></tbody>
+        </table></div>
+        <p class="fine">This view adds every repository together, so the busiest ones weigh most. It shows the shape over time and is not the comparison above.</p>
+      </details>
     </section>
 
     <section aria-labelledby="g-repo">
       <h2 id="g-repo">Repository by repository</h2>
-      <p>The same comparison for each repository, listed alphabetically. A percentage appears only where there are 10 or more first pull requests on that side.</p>
-      <div class="tablewrap"><table class="plain">
-        <thead><tr><th scope="col">Repository</th><th scope="col">Merged by day 30, in the period</th><th scope="col">Merged by day 30, outside it</th></tr></thead>
-        <tbody id="repos"><tr><td colspan="3">Loading.</td></tr></tbody>
-      </table></div>
+      <p>The same comparison for each repository, in alphabetical order.</p>
+      <details class="help">
+        <summary>Show every repository</summary>
+        <div class="tablewrap"><table class="plain">
+          <thead><tr><th scope="col">Repository</th><th scope="col">Merged within 30 days, in the period</th><th scope="col">Merged within 30 days, outside it</th></tr></thead>
+          <tbody id="repos"><tr><td colspan="3">Loading.</td></tr></tbody>
+        </table></div>
+      </details>
     </section>
   </main>
 </div>

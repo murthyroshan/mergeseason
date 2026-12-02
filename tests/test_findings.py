@@ -90,3 +90,18 @@ def test_only_repositories_where_both_groups_can_be_compared_are_used():
     other = [{"repo": "a/a", "table": (30, 70, 30, 70)}, {"repo": "c/c", "table": (0, 0, 9, 1)}]      # c/c has no established PRs in the period
     assert findings.drop_compared(first, other)["repositories"] == 1
     assert findings.drop_compared(first, []) is None
+
+
+def test_size_and_reply_groups_have_plain_edges():
+    assert [findings.size_group(n) for n in (0, 10, 11, 50, 51, 200, 201, 1000, 1001, None)] == [
+        "1 to 10 lines", "1 to 10 lines", "11 to 50 lines", "11 to 50 lines", "51 to 200 lines", "51 to 200 lines",
+        "201 to 1,000 lines", "201 to 1,000 lines", "More than 1,000 lines", None]
+    base = {"opened": "2026-01-01T00:00:00Z", "ready_at": None, "reply7_any": 1}
+    wait = lambda **change: findings.wait_group({**base, **change})  # noqa: E731
+    assert wait(first_reply_at="2026-01-02T00:00:00Z") == "Within a day"
+    assert wait(first_reply_at="2026-01-02T00:00:01Z") == "Within a week"
+    assert wait(first_reply_at="2026-01-20T00:00:00Z") == "After more than a week"
+    assert wait(first_reply_at=None, reply7_any=0) == "No reply from another person"
+    # A draft is timed from when it was marked ready, and one never marked ready is not timed at all.
+    assert wait(first_reply_at="2026-01-10T12:00:00Z", ready_at="2026-01-10T00:00:00Z") == "Within a day"
+    assert wait(first_reply_at=None, reply7_any=None) is None

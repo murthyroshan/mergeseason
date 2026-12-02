@@ -32,7 +32,7 @@ The **earliest pull request that author ever opened in that repository**, found 
 
 - GitHub's own "first-time contributor" label is **not** used. It shows today's status, so it disappears once a PR merges.
 - **Known limit, stated on the page:** a first PR is not always a newcomer. It includes staff joining a project and people who contributed before by other routes. The Method page also reports the figures for a person's first PR across all of an organisation's scored repositories.
-- **Very large repositories:** history is read back to the first PR where the repository has up to 60,000 PRs. Above that, the newest 60,000 are read and the row is marked "partial history: someone who last contributed long ago may be counted as new".
+- **Very large repositories:** history is read back to the first PR where the repository has up to 600,000 PRs (raised from 60,000 on 1 Dec 2026, when the lower limit was found to cut into the study window of the two busiest repositories; all 128 are now read in full). Above that, the newest 600,000 are read and the row is marked "partial history: someone who last contributed long ago may be counted as new".
 
 ### R4 · Outcomes at day 30
 Every first PR falls into exactly one of these, judged at day 30:
@@ -112,7 +112,7 @@ Checked in this order. The first match decides.
 ## 3. Data design
 
 ### Collection
-- **Pass 1, light:** every PR in the repository's history, newest first: number, author, date opened, state, merge and close dates, and who merged it. About 1 API point per 100 PRs, capped at 600 pages per repository (R3). The collector saves its place and resumes.
+- **Pass 1, light:** every PR in the repository's history, newest first: number, author, date opened, state, merge and close dates, and who merged it. About 1 API point per 100 PRs, capped at 6,000 pages per repository (R3). The collector saves its place and resumes.
 - **Pass 2, detailed:** **first PRs** in the 24-month window that are at least 30 days old: who closed it, the draft and ready events, lines changed, and comments and reviews (author, author's role, time) up to the first from a project member. (Changed 1 Dec 2026 from "every PR in the window". First PRs are about one in nine, and the comparison group needs only the merge date, which pass 1 now reads. Reading every PR in detail took about nine times as long; it remains available as an optional pass.)
 - **Each day:** pass 1 re-reads back to the oldest PR whose day-30 answer was not yet final, and pass 2 reads the first PRs that have reached day 30 since the last run.
 - **Budget:** the first collection runs on my laptop: about four hours with two collectors, which is as much as GitHub's limit of 5,000 requests an hour allows.
@@ -179,3 +179,127 @@ GitHub emails me. A one-page runbook covers the cases: token expired, API limit 
 ## 6. Out of scope for v1
 
 Issue lists and claim detection, skill matching, a prediction model, compare views, CLA and onboarding details, GitLab organisations, more than one repository per organisation, member projects of umbrella organisations, PRs that landed outside GitHub.
+
+---
+
+## 7. Planned additions (agreed 1 Dec 2026, not built yet)
+
+Nothing here is built until the data review is finished. Every addition goes in the opened row for an organisation, not in the main table, so the table stays at four columns.
+
+### 7.1 Agreed for launch
+
+| Addition | Source | Notes |
+|---|---|---|
+| Official links: ideas list, website, contributor guide, where to say hello | Google's list (183, 183, 174, 183 of 183) | Shown as given. A missing link reads "Not given in Google's list" |
+| Tagline under the name | Google's list (183) | Text only |
+| Filters by technology and by category | Google's list (183 each) | |
+| AI-policy slot | Google's field is empty for all 183 | Reads "Not stated in Google's list". Filled only with a link the organisation gives us. We never summarise a policy |
+| Typical size of a merged first PR | Collected | Median lines changed, shown only with 10 or more merged first PRs (R7) |
+| Typical time to first reply | Collected | Median days, same minimum |
+| Came back | Collected | Share of people with a merged first PR who opened a second PR within 180 days. Only for first PRs old enough to have had 180 days |
+| 2025 next to 2026 | Collected | Only for organisations accepted in both years |
+
+**Dropped:** easy, medium and hard labels (our opinion, not a measurement), and advice text per organisation.
+
+### 7.2 Examples of merged first PRs (after the maintainers have had their say)
+
+The evidence files already list every PR number behind every count (R10), so this adds no new exposure of who opened what. It adds three other risks: attention on a few individuals, students copying what they see, and students commenting on old PRs. The limits:
+
+**Which PRs can be shown**
+1. Merged, a first PR by a person, and opened at least 60 days ago.
+2. The author is not a project member (R2's test), so a new employee's first PR is never offered as a newcomer example.
+3. Lines changed lie between the lower and upper quartile of that repository's merged first PRs, and are at least 10. This keeps out one-line typo fixes and unusually large PRs.
+4. Checked on GitHub when picked and on every daily run: still exists, still merged, conversation not locked, no label that marks it invalid or spam, and no later PR in the repository titled as a revert of it. A PR that fails is dropped the same day.
+5. The repository has at least 10 PRs that pass 1 to 4. With fewer, no examples are shown, so no one is picked for lack of choice.
+6. Repositories that merge outside GitHub (R8) show no examples.
+
+**How they are picked**
+7. A fixed rule, the same for every repository: the three most recent that pass. No hand picking, and it is said on the page.
+8. One example per person across the whole site.
+9. Picks change only when one is dropped, so the same three are not rotated in and out.
+
+**How they are shown**
+10. The PR number only. No title, no author, no text taken from the PR.
+11. The label reads: "Three first pull requests that were merged. They show what got through, they are not templates. Please do not comment on them."
+12. Links carry `rel="noopener noreferrer"`.
+13. Only merged PRs are ever offered as examples. There is no "examples that failed".
+
+**Removal**
+14. The author or a maintainer can ask for a PR to be removed through the correction form. No reason is needed.
+15. Removed PRs go in a list kept in the **private** repository, so a removed PR is never picked again and the public repository does not show what was removed.
+16. A maintainer can switch examples off for their whole organisation.
+17. The feature goes live only after the two-week maintainer reply period in section 4, and the outreach message describes it.
+
+**What these limits cannot do** (said plainly so nobody assumes otherwise): no rule can read a conversation and tell whether it is one the author would be glad to have pointed at, and nothing stops a visitor commenting on a public PR. The removal route and the maintainer switch are the answer to both.
+
+### 7.3 Under discussion
+
+Ideas from looking at the site as an applicant, a working professional, a maintainer, a student organiser and a sceptical reader. None is agreed.
+
+- **2027 list day:** when Google announces the 2027 organisations, add the new ones within days and mark which organisations returned.
+- **Accepted before:** which of 2025 and 2026 an organisation was accepted in, shown as a fact, with no forecast.
+- **How busy it gets:** first PRs from new people during the period, next to the number of GSoC projects the organisation had that year. Needs the project counts from Google's archive, not yet checked.
+- **Start before the rush:** per organisation, the period next to the rest of the year, only where the numbers are large enough.
+- **People who merge:** how many different people merged a PR in the window.
+- **The repository's own pages:** its CONTRIBUTING file and its "good first issue" page.
+- **A line from the project:** one sentence the maintainers supply, shown as theirs.
+- **One page per organisation** with its own link, which also gives shareable links.
+- **Shortlist and compare:** saved in the browser, two or three organisations side by side, printable.
+- **What a merge rate is not:** a plain statement that it is not the chance of being selected for GSoC.
+
+### 7.4 What the research on 1 Dec 2026 found
+
+**Sources checked**
+- Google's archive (`/api/archive/programs/<year>/`) is public for 2016 to 2026. It gives the organisations of each year and every completed project with its organisation. Project counts matched 228 of our 229 repository-years. 2026 had 15,232 applicants and 1,127 projects.
+- GitHub's community profile gives each repository's CONTRIBUTING file and pull request template; the label list gives its beginner labels. One request each per repository.
+- Google's contact fields include personal email addresses. **Only chat and mailing-list links are shown, never an email address.** 149 organisations give a chat link and 123 a mailing list.
+- Only 38 of 1,096 project records in 2026 link to a GitHub pull request, so "did the people who were selected contribute early?" cannot be answered from public data. Dropped.
+
+**What other sites already do** (so we do not rebuild it): FindMyGSoC has filters, a shortlist, side-by-side compare, a list of good first issues and a proposal editor. gsocorganizations.dev has years of participation and project counts per year. GSoC Organizations Guide has a library of accepted proposals. None of them reports what happens to pull requests. **Shortlist, compare and proposal tools are therefore dropped from our plan**; filters stay because the lookup needs them.
+
+**Whether our data is large enough**
+- 106 of 128 repositories have 10 or more merged first PRs (size, reply time, came back). 65 have 30 or more.
+- 106 have 10 or more judged first PRs inside the period, 84 have 20 or more (period next to the rest of the year).
+- Every judged first PR has its size. 23 repositories have only one or two people who merged a PR, and one has none.
+- First PRs in the period per GSoC project runs from 0 to 260, median 3.5. The top is repositories that are busy all year, so a plain ratio misleads. **The figure to show is the surge:** first PRs per week in the period against that repository's usual week, with the project count next to it as a separate fact.
+
+**Added to the list for launch:** times accepted since 2016; number of completed projects in 2025 and 2026 with a link to the organisation's archive page; the surge; people who merge; CONTRIBUTING and pull request template links; one section on the Findings page on what merged first PRs have in common across all repositories (size, draft or not, speed of first reply), if the review shows a clear pattern.
+
+### 7.5 The day Google announces the 2027 organisations (planned, not built)
+
+Google's 2026 list came out on 19 Feb 2026, the first day of that application period. The 2027 list should come at the same point, which is also when most applicants will first open this site. What they need that day is the 2027 list, with figures from the last two seasons.
+
+**What the site shows from that day**
+- The list becomes the 2027 organisations.
+- An organisation we already hold keeps its figures and gains "2027" in its accepted years.
+- An organisation new to us shows "Figures are being collected" with its official links, and gets figures within about two days.
+- An organisation in 2026 but not in 2027 leaves the list. Its figures stay in the dataset and in the findings.
+- Nothing is said about how first PRs are doing in the 2027 period itself. A PR is judged 30 days after it is opened, so the first 2027 figures cannot exist before late March, and the period comparison stays on 2025 and 2026 until the 2027 period has closed and aged 30 days (early May).
+
+**Steps on the day** (each can be run again safely)
+1. `orgs --year 2027 --refresh` reads the new list. If Google's format has changed, the command stops and says so.
+2. `pick --year 2027` chooses repositories. Picks already reviewed for 2026 are carried over unchanged; only organisations new to us are picked afresh.
+3. I review the new picks, as in section 2. Expected: 30 to 50.
+4. `collect --all --year 2027` reads the new repositories. At the usual pace that is a few hours, or overnight if one of them is very large.
+5. `facts --year 2027`, then `export --year 2027`. The export guard is told to expect a different list this once.
+6. The checks in section 4 are run on the new repositories before their figures show: count against GitHub, the bot screen, and a sample re-derived through the second interface.
+
+**Code this needs before February**
+- `pick` carries reviewed picks from the previous year.
+- Accepted years include 2027 from the live list, separately from the years that have a period to compare.
+- A "being collected" status for a picked repository that is not finished, in place of "Not available".
+- The "Past GSoC projects" link and the archive years take the year from the data, not from the code.
+- A rehearsal in January: the whole procedure run against the 2026 list as if it were new, with a handful of repositories removed from the database first.
+
+**Open question for the owner:** whether an organisation dropped from the 2027 list should stay visible, marked "Not in GSoC 2027", or leave the list as written above.
+
+### 7.6 Check against an outside study (2 Dec 2026)
+
+The CNCF first-timer study (officialasishkumar/firstmerge, 77 projects, PRs opened 24 May 2025 to 24 May 2026) shares two repositories with us. Our figures for the same dates, with its figures in brackets:
+
+| Repository | First PRs | Merged | Never answered by a person | Middle wait for a reply |
+|---|---|---|---|---|
+| meshery/meshery | 686 (689) | 65% (64%) | 16% (18%) | 2.0 h (1.8 h) |
+| kubevirt/kubevirt | 117 (136) | 32% (34%) | 21% (19%) | 16.4 h (17.3 h) |
+
+The two studies were built separately and agree closely. The kubevirt count differs because we call a PR "first" only from the full history, which is stricter. That study also finds what our Findings page reports: smaller first PRs are merged more often (63% under 10 lines, 32% at 500 or more), and those never answered are almost never merged. The ecosyste.ms comparison in section 4 was not made: it counts people with one commit in a year, which is too far from a first pull request to test anything here.

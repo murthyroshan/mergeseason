@@ -107,12 +107,14 @@ def set_merged30(db: sqlite3.Connection, repo_id: int) -> None:
     """For every PR: 1 if it was merged within 30 days of opening, 0 if it was not, NULL if it is too young to say.
 
     Uses only what the light history pass reads, so it is known for every PR,
-    not just the ones read in detail. A PR is "not merged by day 30" only if it
-    was at least 30 days old when it was last read (R1).
+    not just the ones read in detail. A PR gets an answer, either way, only if it
+    was at least 30 days old when it was last read (R1). A younger PR that is already
+    merged stays NULL too: counting it while leaving out the younger ones still open
+    would make recent weeks look as if everything had been merged.
     """
     db.execute("""
       UPDATE prs SET merged30 = CASE
+        WHEN julianday(COALESCE(seen_at, detail_at)) - julianday(opened) < 30 THEN NULL
         WHEN merged_at IS NOT NULL AND julianday(merged_at) - julianday(opened) <= 30 THEN 1
-        WHEN julianday(COALESCE(seen_at, detail_at)) - julianday(opened) >= 30 THEN 0
-        ELSE NULL END
+        ELSE 0 END
       WHERE repo_id = ? AND COALESCE(seen_at, detail_at) IS NOT NULL""", (repo_id,))

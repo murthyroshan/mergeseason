@@ -17,8 +17,23 @@ KNOWN_BOTS = frozenset({
     "netlify", "vercel", "sonarcloud", "copilot",
     # Found in the commenter review of 1 Dec 2026: ordinary accounts that are automated.
     "ap-review",            # ArduPilot's AI review tool
+    # Found by screening every commenter's name and profile, 1 Dec 2026. Each profile was read before listing.
+    "llvmbot",              # LLVM's backport and automation account
+    "rtibblesbot", "mixxxbot", "maitbot",
+    "kotlinbuild",          # "Build Server"
+    "google-admin",         # an organisation's administrative account, not an individual
+    # Found in the review of the full data, 1 Dec 2026 (every heavy account's profile was read).
+    "r-ryantm",             # nix-community's update bot: 22,589 PRs, over a third of nixpkgs
+    "rustbot", "bors", "rust-timer", "rust-log-analyzer", "craterbot", "rfcbot", "rust-rfcbot",   # rust-lang infrastructure
+    "zulipbot", "nixos-discourse", "nixpkgs-review-gha", "claassistant", "codecov-commenter",
+    "translatewiki", "weblate", "fossabot",
+    "l5io",                 # "Meshery Worker"
+    "mttrbrts-agent",       # an AI agent account acting for a maintainer
+    "marigold-infrabot",    # infrastructure automation: no profile, only automated pull requests
+    "appinventorworkerbee", # posts "Can one of the admins verify this patch?" on every pull request within seconds
 })
-_BOT_SUFFIXES = ("[bot]", "-bot", "_bot", "-robot", "-ci", "-automation")
+_BOT_SUFFIXES = ("[bot]", "-bot", "_bot", "-robot", "-ci", "-automation",
+                 "-jenkins", "-machine", "-machineaccount", "-ci-runner")      # ceph-jenkins, jabref-machine, freecad-ci-runner
 
 
 def author_kind(login: str | None, typename: str | None) -> str:
@@ -30,6 +45,8 @@ def author_kind(login: str | None, typename: str | None) -> str:
         return "unknown"
     name = login.lower()
     if typename == "Bot" or name.endswith(_BOT_SUFFIXES):
+        return "bot"
+    if login.endswith("Bot"):          # SomeNameBot, with a capital B. A plain "bot" ending is not enough: Talbot and Abbot are surnames
         return "bot"
     if name in KNOWN_BOTS or name.removesuffix("[bot]") in KNOWN_BOTS:
         return "bot"

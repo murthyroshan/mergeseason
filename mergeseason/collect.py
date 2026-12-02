@@ -16,14 +16,19 @@ from datetime import datetime, timedelta, timezone
 from . import outcomes, rules, store
 from .gh import Client, GitHubError, NotFound
 
-MAX_HISTORY_PAGES = 600            # R3: 60,000 PRs
+# R3. Was 600 pages (60,000 PRs) until the data review of 1 Dec 2026: for a repository as busy as nixpkgs that
+# covered only seven months, less than the 24-month window being studied. 6,000 pages (600,000 PRs) covers the
+# full history of every organisation in the 2026 list. A repository beyond it is still marked partial.
+MAX_HISTORY_PAGES = 6000
 WINDOW = timedelta(days=730)       # R1: the last 24 months
 # Pass 2 page shape, chosen by timing real repositories (1 Dec 2026): large pages with few timeline items per PR are
 # about twice as fast as small pages with many. A PR that needs more than these is followed up on its own.
 DETAIL_PAGE, SMALLEST_PAGE = 100, 5
 FIRST_EVENTS, FIRST_REPLIES = 10, 20
 BATCH = 50                          # first PRs asked for at once in pass 2
-MAX_TOP_UP_PAGES = 400              # a daily top-up never reads further back than this
+MAX_TOP_UP_PAGES = 6000             # a top-up reads further back only while a count is still unexplained
+CATCH_UP_TRIES = 5                   # re-reads of the newest page at the end of a top-up, for repositories that never sit still
+OLD_TOP_UP_LIMIT = 400              # a daily top-up never reads further back than this
 STEADY_PAGES = 25                   # successful pages before a reduced page size is tried larger again
 LOW_BUDGET = 150                   # wait for GitHub's hourly reset below this many points
 _EVENT_TYPES = "[CLOSED_EVENT, REOPENED_EVENT, READY_FOR_REVIEW_EVENT, CONVERT_TO_DRAFT_EVENT]"
@@ -142,14 +147,34 @@ class Collector:
             added += done.rowcount
             # Merge and close times for every PR, so "merged by day 30" is known without the detail pass.
             # A PR already read in detail keeps its detail; these fields say the same thing.
-            self.db.execute("UPDATE prs SET state_now = ?, merged_at = ?, closed_at = ?, seen_at = ? WHERE repo_id = ? AND number = ?",
-                            (pr["state"], pr.get("mergedAt"), pr.get("closedAt"), store.now_text(), repo["id"], pr["number"]))
+            self.db.execute("UPDATE prs SET state_now = ?, merged_at = ?, closed_at = ?, seen_at = ?, author_kind = ? WHERE repo_id = ? AND number = ?",
+                            (pr["state"], pr.get("mergedAt"), pr.get("closedAt"), store.now_text(),
+                             rules.author_kind(author.get("login"), author.get("__typename")), repo["id"], pr["number"]))
             self._note_merger(repo["id"], pr)
         self.db.execute("UPDATE repos SET pr_policy = ?, pr_total = ?, updated = ? WHERE id = ?",
                         (node.get("pullRequestCreationPolicy"), prs["totalCount"], store.now_text(), repo["id"]))
         self.indexed += added
         oldest = prs["nodes"][-1]["createdAt"] if prs["nodes"] else ""
-        return added, {**prs["pageInfo"], "oldest": oldest}
+        return added, {**prs["pageInfo"], "oldest": oldest, "numbers": [pr["number"] for pr in prs["nodes"]], "total": prs["totalCount"]}
+
+    def _mark_gone(self, repo_id: int, numbers: list[int], upper: int | None) -> int:
+        """Mark as GONE the PRs we hold in this page's number range that GitHub no longer lists.
+
+        GitHub deletes some pull requests after the fact, mostly spam. Pages come newest first, so a page covers
+        every number from its lowest up to just below the previous page's lowest (`upper`; None for the newest
+        page, which has no ceiling). A GONE pull request is left out of every count and figure.
+        """
+        if not numbers:
+            return 0
+        low = min(numbers)
+        held = [r[0] for r in self.db.execute(
+            "SELECT number FROM prs WHERE repo_id = ? AND number >= ? AND (? IS NULL OR number <= ?) AND COALESCE(state_now, '') != 'GONE'",
+            (repo_id, low, upper, upper))]
+        missing = sorted(set(held) - set(numbers))
+        for number in missing:
+            self.db.execute("""UPDATE prs SET state_now = 'GONE', author_kind = 'unknown', is_first = 0, outcome30 = NULL, merged30 = NULL
+                               WHERE repo_id = ? AND number = ?""", (repo_id, number))
+        return len(missing)
 
     def _note_merger(self, repo_id: int, pr: dict) -> None:
         """Whoever merged a PR in the last 24 months has write access, so they are a project member.
@@ -191,7 +216,9 @@ class Collector:
         if stale:
             cursor, pages = None, 0
         fresh = (stale or not repo["p1_done"]) and cursor is None      # the whole history is read in this call, mergers included
-        if stale or not repo["p1_done"]:
+        # A history that stopped at an earlier, lower limit carries on from where it stopped.
+        unfinished = bool(repo["partial_history"]) and pages < MAX_HISTORY_PAGES and cursor is not None
+        if stale or unfinished or not repo["p1_done"]:
             while True:
                 _, info = self._history_page(repo, owner, name, cursor)
                 pages += 1
@@ -211,21 +238,33 @@ class Collector:
         store.set_merged30(self.db, repo["id"])
         unsettled = self.db.execute("SELECT MIN(opened) FROM prs WHERE repo_id = ? AND opened >= ? AND merged30 IS NULL",
                                     (repo["id"], self.window_start)).fetchone()[0]
-        cursor = None
+        cursor, upper = None, None
         for _ in range(MAX_TOP_UP_PAGES):
             added, info = self._history_page(repo, owner, name, cursor)
+            self.gone += self._mark_gone(repo["id"], info["numbers"], upper)
             self.db.commit()
+            upper = min(info["numbers"]) - 1 if info["numbers"] else upper
             settled = unsettled is None or info["oldest"] < unsettled
-            if not info["hasNextPage"] or (added == 0 and settled):
+            # Keep reading while we still hold more PRs than GitHub lists: one of them was deleted further back.
+            held = self.db.execute("SELECT COUNT(*) FROM prs WHERE repo_id = ? AND COALESCE(state_now, '') != 'GONE'", (repo["id"],)).fetchone()[0]
+            if not info["hasNextPage"] or (added == 0 and settled and held <= info["total"]):
                 break
             cursor = info["endCursor"]
+        # A busy repository gains pull requests while the pages above are being read, so GitHub's total moves on
+        # past what we hold. Read the newest page again until one answer gives both the total and nothing new.
+        for _ in range(CATCH_UP_TRIES):
+            added, info = self._history_page(repo, owner, name, None)
+            self.gone += self._mark_gone(repo["id"], info["numbers"], None)
+            self.db.commit()
+            if added == 0:
+                break
         store.mark_first_prs(self.db, repo["id"])
         store.set_merged30(self.db, repo["id"])
         if not fresh and not repo["m_done"]:
             self._mergers_pass(repo, owner, name)
         self.db.execute("UPDATE repos SET m_done = 1 WHERE id = ?", (repo["id"],))
         repo = self.db.execute("SELECT * FROM repos WHERE id = ?", (repo["id"],)).fetchone()
-        have = self.db.execute("SELECT COUNT(*) FROM prs WHERE repo_id = ?", (repo["id"],)).fetchone()[0]
+        have = self.db.execute("SELECT COUNT(*) FROM prs WHERE repo_id = ? AND COALESCE(state_now, '') != 'GONE'", (repo["id"],)).fetchone()[0]
         complete = int(bool(repo["partial_history"]) or have == repo["pr_total"])
         self.db.execute("UPDATE repos SET complete = ? WHERE id = ?", (complete, repo["id"]))
         self.db.commit()
@@ -266,6 +305,16 @@ class Collector:
                 state_events.append(("closed", at, actor.get("login"), actor.get("__typename")))
             elif kind == "ReopenedEvent":
                 state_events.append(("reopened", at, None, None))
+        # GitHub sometimes closes a PR without recording a "closed" event (found in the data review of 1 Dec 2026:
+        # 62 PRs, most closed within minutes of opening). The PR's own closedAt is then the only record, so it is
+        # added as a close by an unknown account: the PR was closed, and who closed it is never guessed (R9).
+        closed_at = rules.parse_time(pr["closedAt"]) if pr.get("closedAt") and not pr.get("mergedAt") else None
+        state_events.sort(key=lambda e: e[1])
+        # Added only when the recorded events leave the PR open at that moment, so a real "closed" event,
+        # and the account it names, is never overridden.
+        if closed_at is not None and outcomes.state_at(closed_at, None, state_events)[0] == "open":
+            state_events.append(("closed", closed_at, None, None))
+            state_events.sort(key=lambda e: e[1])
         began_draft, ready_at = outcomes.ready_time(opened, pr["isDraft"], draft_events)
 
         # Replies are read until a project member has replied, or past the point where a reply could still count.
@@ -495,13 +544,19 @@ class Rejudger(Collector):
         for repo in self.db.execute("SELECT * FROM repos ORDER BY id").fetchall():
             owner, name = repo["full_name"].split("/", 1)
             self.current_id = repo["id"]
-            self.members = {r[0] for r in self.db.execute("SELECT author FROM maintainers WHERE repo_id = ?", (repo["id"],))}
             start = repo["p2_window_start"] or ""
+            # Who counts as a project member is worked out again too: an account now known to be a bot must not stay on the list.
+            self.db.execute("DELETE FROM maintainers WHERE repo_id = ?", (repo["id"],))
+            self.window_start = start
+            for (blob,) in self.db.execute("SELECT body FROM raw_pages WHERE repo_id = ? AND pass IN (1, 4) ORDER BY id", (repo["id"],)).fetchall():
+                for pr in json.loads(zlib.decompress(blob))["repository"]["pullRequests"]["nodes"]:
+                    self._note_merger(repo["id"], pr)
+            self.members = {r[0] for r in self.db.execute("SELECT author FROM maintainers WHERE repo_id = ?", (repo["id"],))}
             # Who is a bot may have changed for PR authors too.
             for (blob,) in self.db.execute("SELECT body FROM raw_pages WHERE repo_id = ? AND pass = 1 ORDER BY id", (repo["id"],)).fetchall():
                 for pr in json.loads(zlib.decompress(blob))["repository"]["pullRequests"]["nodes"]:
                     author = pr.get("author") or {}
-                    done = self.db.execute("UPDATE prs SET author_kind = ? WHERE repo_id = ? AND number = ? AND author_kind != ?",
+                    done = self.db.execute("UPDATE prs SET author_kind = ? WHERE repo_id = ? AND number = ? AND author_kind != ? AND COALESCE(state_now, '') != 'GONE'",
                                            (kind := rules.author_kind(author.get("login"), author.get("__typename")), repo["id"], pr["number"], kind))
                     kinds += done.rowcount
             for fetched, blob in self.db.execute("SELECT fetched, body FROM raw_pages WHERE repo_id = ? AND pass = 2 ORDER BY id", (repo["id"],)).fetchall():
@@ -517,7 +572,8 @@ class Rejudger(Collector):
                         changed += 1
                     self.db.execute("""UPDATE prs SET author_kind = :author_kind, began_draft = :began_draft, ready_at = :ready_at, closed_by = :closed_by,
                         outcome30 = :outcome30, first_reply_at = :first_reply_at, first_member_reply_at = :first_member_reply_at,
-                        reply7_any = :reply7_any, reply7_member = :reply7_member WHERE repo_id = :repo_id AND number = :number""",
+                        reply7_any = :reply7_any, reply7_member = :reply7_member
+                        WHERE repo_id = :repo_id AND number = :number AND COALESCE(state_now, '') != 'GONE'""",
                                     {**row, "repo_id": repo["id"]})
             store.mark_first_prs(self.db, repo["id"])
             store.set_merged30(self.db, repo["id"])

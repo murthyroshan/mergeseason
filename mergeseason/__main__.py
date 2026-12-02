@@ -17,7 +17,7 @@ import csv
 import json
 from pathlib import Path
 
-from . import collect, export, findings, gsoc, picker, report, store
+from . import collect, export, extras, findings, gh, gsoc, picker, report, store
 from .gh import Client, GitHubError
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -47,7 +47,17 @@ def main() -> None:
             p.add_argument("--full-detail", action="store_true", help="also read every PR in detail, not only first PRs (about nine times the work)")
             p.add_argument("--hours", type=float, default=0, help="stop cleanly after this many hours (0 = run to the end)")
             p.add_argument("--checkpoint-minutes", type=float, default=60, help="how often to log progress and back up the database")
+    p = sub.add_parser("facts", help="read what the export shows from outside our own data: Google's archive and each repository's CONTRIBUTING page")
+    p.add_argument("--year", type=int, default=2026)
+    p.add_argument("--refresh", action="store_true", help="read everything again instead of keeping the saved copies")
     args = parser.parse_args()
+    if args.command == "facts":
+        extras.fetch_archive(DATA / "archive", refresh=args.refresh)
+        archive = extras.load_archive(DATA / "archive")
+        print(f"Google's archive: organisations for {sorted(archive['accepted'])}, projects for {sorted(archive['projects'])}")
+        links = extras.fetch_contributing(gh.Client(), sorted(scored_picks(args.year)), DATA / "contributing.json", refresh=args.refresh)
+        print(f"CONTRIBUTING pages: {sum(1 for v in links.values() if v)} of {len(links)} repositories have one")
+        return
     if args.command in ("collect", "report", "findings", "rejudge", "export"):
         collect_or_report(args)
         return
@@ -103,7 +113,9 @@ def collect_or_report(args) -> None:
     if args.command == "export":
         with open(picks_file(args.year), encoding="utf-8", newline="") as fh:
             rows = picker.apply_overrides(list(csv.DictReader(fh)), CONFIG / "overrides.csv")
-        entries, evidence = export.build(db, rows, gsoc.fetch_orgs(args.year, DATA), periods)
+        extra = {"archive": extras.load_archive(DATA / "archive"),
+                 "contributing": json.loads(c.read_text(encoding="utf-8")) if (c := DATA / "contributing.json").exists() else {}}
+        entries, evidence = export.build(db, rows, gsoc.fetch_orgs(args.year, DATA), periods, extra)
         out = ROOT / "site" / "data"
         if (out / "orgs.json").exists() and not args.allow_big_change:
             published = json.loads((out / "orgs.json").read_text(encoding="utf-8")).get("organisations", [])

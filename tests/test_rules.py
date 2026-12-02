@@ -25,6 +25,17 @@ def at(text: str) -> datetime:
     ("some-project-ci", "User"),
     ("deploy-automation", "User"),
     ("AP-Review", "User"),             # an AI review tool run from an ordinary account
+    ("ceph-jenkins", "User"),          # a build server that comments on every pull request
+    ("jabref-machine", "User"),
+    ("someone-machineaccount", "User"),
+    ("freecad-ci-runner", "User"),
+    ("llvmbot", "User"),
+    ("SomeNameBot", "User"),           # ends in Bot with a capital B
+    ("KotlinBuild", "User"),
+    ("google-admin", "User"),
+    ("r-ryantm", "User"),              # an update bot that opened over a third of one repository's pull requests
+    ("bors", "User"), ("rustbot", "User"), ("rust-log-analyzer", "User"),
+    ("CLAassistant", "User"), ("weblate", "User"), ("mttrbrts-agent", "User"),
 ])
 def test_bots_are_recognised(login, typename):
     assert rules.author_kind(login, typename) == "bot"
@@ -134,3 +145,14 @@ def test_a_pr_counts_as_in_the_period_only_if_the_organisation_was_accepted_that
     opened = at("2025-03-15T00:00:00")
     assert rules.in_application_period(opened, PERIODS, {2025, 2026}) is True
     assert rules.in_application_period(opened, PERIODS, {2026}) is False
+
+
+@pytest.mark.parametrize("login", [
+    "talbot", "abbot", "jtalbot",      # surnames that happen to end in "bot"
+    # Made-up names in the shapes of real accounts that were checked by hand. Real people's names are not kept here (R10).
+    "robot-to-the-moon", "example-tester", "sams-ai-automations", "KExample", "Helper2020x", "cexample",
+    "samplebot", "Examplebot", "mathexbot", "r0xbot", "SDxExample", "Examplegalvani",
+])
+def test_people_whose_names_look_a_little_like_bots_are_still_people(login):
+    # A lower-case "bot" ending, or "robot", "tester", "ai" or "automations" inside a name, is not enough to call someone a bot.
+    assert rules.author_kind(login, "User") == "person"
